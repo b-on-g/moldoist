@@ -1,0 +1,10 @@
+{
+	"name": "bog_moldoist",
+	"short_name": "bog_moldoist",
+	"description": "",
+	"id": "bog_moldoist",
+	"start_url": ".",
+	"display": "standalone",
+	"background_color": "#000000",
+	"theme_color": "#000000"
+}
