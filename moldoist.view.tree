@@ -1,3 +1,14 @@
 $bog_moldoist $mol_page
 	title \MolDoist
+	plugins /
+		<= Theme $mol_theme_auto
+	tools /
+		<= Lights $mol_lights_toggle
 	body / 
+		<= InputContainer $mol_view
+			dom_name \div
+			sub /
+				<= Input $mol_string
+					hint @ \Add new task
+				<= Button $mol_button_minor
+					title @ \+ Add
