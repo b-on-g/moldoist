@@ -1,0 +1,17 @@
+$bog_moldoist_task $mol_row
+	sub /
+		<= Checkbox $mol_check_box
+			checked? <=> done? false
+			hint @ \ выполнить
+		<= value \
+
+- bog_moldoist_task {
+	done(next) {
+		return false
+	}
+	value()
+	Checkbox() {
+		const obj = new $mol_check_box()
+		obj.checked = (next) => this.done(next)
+		return obj
+	}
