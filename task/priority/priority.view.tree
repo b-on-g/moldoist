@@ -1,7 +1,7 @@
 $bog_moldoist_task_priority $mol_select
 	Filter null
 	dictionary <= priorityes *
-		P1 @ \Critical 
+		P1 @ \Critical
 		P2 @ \High
-		P3 @ \Normal 
+		P3 @ \Normal
 		P4 @ \Low
