@@ -11,4 +11,4 @@ $bog_moldoist $mol_view
 			title \333
 		<= Body $mol_view
 			sub /
-				<= SidebarIcon
+				<= SidebarIcon $mol_icon_page_layout_sidebar_left
