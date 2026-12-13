@@ -1,44 +1,14 @@
-$bog_moldoist $mol_page
-	title \MolDoist
+$bog_moldoist $mol_view
+	title @ \MolDoist
 	plugins /
 		<= Theme $mol_theme_auto
 		<= Favicon $bog_favicon
 			Icon <= favicon_icon $mol_icon_checkbox_marked_circle_auto_outline
-	tools /
+	- tools /
 		<= Lights $mol_lights_toggle
-	body / 
-		<= InputContainer $mol_view
-			dom_name \div
+	sub /
+		<= Sidebar $mol_view
+			title \333
+		<= Body $mol_view
 			sub /
-				<= Input $mol_string
-					hint @ \Add new task
-					value? <=> task_input? \
-					submit? <=> task_add? null
-				<= Button $mol_button_minor
-					title @ \+ Add
-					click? <=> task_add?
-		<= TaskContainer $mol_list
-			rows <= tasks_sub /
-				<= Task*0 $bog_moldoist_task
-					value <= task_value* \
-					done? <=> task_done*? false
-		<= JSON $mol_text text <= tasks_json \
-
-- $mol_page $mol_view
-- 	sub /
-- 		<= Head $mol_view sub <= head / \Head
-- 		<= Body $mol_view sub <= body / \Body
-- 		<= Footer $mol_view sub <= foot / \Foot
-- 	done? 1
-- 
-- function Page() {
-- 	const [done, setDone] = useState()
-- 	<div>
-- 		{Head ?? <header>{head ?? "Head"}</header>}
-- 		{Bo <main>{body ?? "Body"}</main>}
-- 		{Foot <footer>{foot ?? "Foot"}</footer>
-- 	</div>}
-- }
-- function MyPage() {
-- return <Page head="Hello"></Page>
-- }
+				<= SidebarIcon $mol_icon_page_layout_sidebar_left

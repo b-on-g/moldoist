@@ -11,7 +11,8 @@ namespace $.$$ {
 		
 		@$mol_mem
 		tasks_sub() {
-			return Object.keys(this.tasks()).map(task => this.Task(task))
+			return {}
+			// return Object.keys(this.tasks()).map(task => this.Task(task))
 		}
 		task_value(id: string) {
 			return id
@@ -29,7 +30,8 @@ namespace $.$$ {
 			if (next) {
 				this.tasks({...this.tasks(), [this.task_input()]: false})
 				this.task_input("")
-return 			}
+				return
+			}
 			return null
 		}
 		tasks_json() {
