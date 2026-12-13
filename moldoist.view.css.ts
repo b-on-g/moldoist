@@ -17,8 +17,23 @@ namespace $.$$ {
 			width: '280px',
 			maxWidth: '280px',
 			height: '100vh',
-			backgroundColor: '#171615',
+			backgroundColor: '#272624',
+			'[class]': {
+					active: {
+						display: 'none',
+					},
+				},
+		},
+		SidebarIcon: {
+			position: 'relative',
 		}
+		// '@': {
+		// 		mol_theme: {
+		// 			'$mol_theme_light': {
+		// 				'--mol_theme_back': '#ebded4',
+		// 			},
+		// 		},
+		// 	},
 		// Input: {
 		// 	backgroundColor: '#111',
 		// 	borderRadius: '15px',
