@@ -37,5 +37,11 @@ namespace $.$$ {
 		tasks_json() {
 			return JSON.stringify(this.tasks(), null, 4)
 		}
+		sidebar_toggle(next?: Event | null) {
+			if (next) {
+				this.Sidebar().dom_node().classList.toggle('active')
+			}
+			return null
+		}
 	}
 }

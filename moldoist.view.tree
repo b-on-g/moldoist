@@ -9,6 +9,15 @@ $bog_moldoist $mol_view
 	sub /
 		<= Sidebar $mol_view
 			title \333
+			sub /
+				<= SidebarIcon2 $mol_icon_page_layout_sidebar_left
+					event *
+						^
+						click? <=> sidebar_toggle? null
+				
 		<= Body $mol_view
 			sub /
 				<= SidebarIcon $mol_icon_page_layout_sidebar_left
+					event *
+						^
+						click? <=> sidebar_toggle? null
