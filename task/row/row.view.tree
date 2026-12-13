@@ -1,0 +1,6 @@
+$bog_moldoist_task_row $mol_row
+	sub /
+		<= Checkbox $mol_check_box
+			checked? <=> done? false
+			hint @ \ выполнить
+		<= value \
