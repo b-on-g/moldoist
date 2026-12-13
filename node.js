@@ -5715,13 +5715,24 @@ var $;
 			(obj.Icon) = () => ((this.favicon_icon()));
 			return obj;
 		}
+		sidebar_toggle(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		SidebarIcon2(){
+			const obj = new this.$.$mol_icon_page_layout_sidebar_left();
+			(obj.event) = () => ({...(this.$.$mol_icon_page_layout_sidebar_left.prototype.event.call(obj)), "click": (next) => (this.sidebar_toggle(next))});
+			return obj;
+		}
 		Sidebar(){
 			const obj = new this.$.$mol_view();
 			(obj.title) = () => ("333");
+			(obj.sub) = () => ([(this.SidebarIcon2())]);
 			return obj;
 		}
 		SidebarIcon(){
 			const obj = new this.$.$mol_icon_page_layout_sidebar_left();
+			(obj.event) = () => ({...(this.$.$mol_icon_page_layout_sidebar_left.prototype.event.call(obj)), "click": (next) => (this.sidebar_toggle(next))});
 			return obj;
 		}
 		Body(){
@@ -5742,6 +5753,8 @@ var $;
 	($mol_mem(($.$bog_moldoist.prototype), "Theme"));
 	($mol_mem(($.$bog_moldoist.prototype), "favicon_icon"));
 	($mol_mem(($.$bog_moldoist.prototype), "Favicon"));
+	($mol_mem(($.$bog_moldoist.prototype), "sidebar_toggle"));
+	($mol_mem(($.$bog_moldoist.prototype), "SidebarIcon2"));
 	($mol_mem(($.$bog_moldoist.prototype), "Sidebar"));
 	($mol_mem(($.$bog_moldoist.prototype), "SidebarIcon"));
 	($mol_mem(($.$bog_moldoist.prototype), "Body"));
@@ -5882,7 +5895,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/moldoist/moldoist.css", "[mol_theme=\"$mol_theme_light\"] {\r\n\t--mol_theme_back: #ebded4;\r\n\t--mol_theme_card: #ebded4;\r\n}");
+    $mol_style_attach("bog/moldoist/moldoist.css", "[mol_theme=\"$mol_theme_light\"] {\n\t--mol_theme_back: #ebded4;\n\t--mol_theme_card: #ebded4;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -5928,6 +5941,12 @@ var $;
             tasks_json() {
                 return JSON.stringify(this.tasks(), null, 4);
             }
+            sidebar_toggle(next) {
+                if (next) {
+                    this.Sidebar().dom_node().classList.toggle('active');
+                }
+                return null;
+            }
         }
         __decorate([
             $mol_mem
@@ -5963,8 +5982,23 @@ var $;
                 width: '280px',
                 maxWidth: '280px',
                 height: '100vh',
-                backgroundColor: '#171615',
+                backgroundColor: '#272624',
+                '[class]': {
+                    active: {
+                        display: 'none',
+                    },
+                },
+            },
+            SidebarIcon: {
+                position: 'relative',
             }
+            // '@': {
+            // 		mol_theme: {
+            // 			'$mol_theme_light': {
+            // 				'--mol_theme_back': '#ebded4',
+            // 			},
+            // 		},
+            // 	},
             // Input: {
             // 	backgroundColor: '#111',
             // 	borderRadius: '15px',

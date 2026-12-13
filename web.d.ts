@@ -2264,12 +2264,31 @@ declare namespace $ {
 		,
 		ReturnType< $bog_favicon['Icon'] >
 	>
-	type $mol_view__title_bog_moldoist_2 = $mol_type_enforce<
+	type $mol_icon_page_layout_sidebar_left__event_bog_moldoist_2 = $mol_type_enforce<
+		({ 
+			click( next?: ReturnType< $bog_moldoist['sidebar_toggle'] > ): ReturnType< $bog_moldoist['sidebar_toggle'] >,
+		})  & ReturnType< $mol_icon_page_layout_sidebar_left['event'] >
+		,
+		ReturnType< $mol_icon_page_layout_sidebar_left['event'] >
+	>
+	type $mol_view__title_bog_moldoist_3 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_view['title'] >
 	>
-	type $mol_view__sub_bog_moldoist_3 = $mol_type_enforce<
+	type $mol_view__sub_bog_moldoist_4 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_icon_page_layout_sidebar_left__event_bog_moldoist_5 = $mol_type_enforce<
+		({ 
+			click( next?: ReturnType< $bog_moldoist['sidebar_toggle'] > ): ReturnType< $bog_moldoist['sidebar_toggle'] >,
+		})  & ReturnType< $mol_icon_page_layout_sidebar_left['event'] >
+		,
+		ReturnType< $mol_icon_page_layout_sidebar_left['event'] >
+	>
+	type $mol_view__sub_bog_moldoist_6 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
@@ -2278,6 +2297,8 @@ declare namespace $ {
 		Theme( ): $mol_theme_auto
 		favicon_icon( ): $mol_icon_checkbox_marked_circle_auto_outline
 		Favicon( ): $bog_favicon
+		sidebar_toggle( next?: any ): any
+		SidebarIcon2( ): $mol_icon_page_layout_sidebar_left
 		Sidebar( ): $mol_view
 		SidebarIcon( ): $mol_icon_page_layout_sidebar_left
 		Body( ): $mol_view
@@ -2298,6 +2319,7 @@ declare namespace $.$$ {
         task_done(id: string, next?: boolean): boolean;
         task_add(next?: Event | null): null | undefined;
         tasks_json(): string;
+        sidebar_toggle(next?: Event | null): null;
     }
 }
 
