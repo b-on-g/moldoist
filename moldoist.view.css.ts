@@ -1,17 +1,24 @@
 namespace $.$$ {
-
 	$mol_style_define($bog_moldoist, {
 		Sidebar: {
 			width: '280px',
 			maxWidth: '280px',
 			height: '100vh',
-			background:{
+			background: {
 				color: $mol_theme.card,
 			},
 			flex: { direction: 'column' },
 		},
-		IconB: {
-			display: 'none',
+		SDHead: {
+			justifyContent: 'space-between',
+		},
+		BHead: {
+			justifyContent: 'space-between',
+		},
+		Body: {
+			Head: {
+				display: 'none',
+			},
 		},
 		'@': {
 			moldoist_sidebar_hidden: {
@@ -21,6 +28,11 @@ namespace $.$$ {
 					},
 					IconB: {
 						display: 'flex',
+					},
+					Body: {
+						Head: {
+							display: 'flex',
+						},
 					},
 				},
 			},

@@ -6,20 +6,22 @@ $bog_moldoist $mol_view
 			Icon <= favicon_icon $mol_icon_checkbox_marked_circle_auto_outline
 	attr *
 		^
-		moldoist_sidebar_hidden <= sidebar_hidden? false
+		moldoist_sidebar_hidden <= sidebar_hidden? true
 	sub /
 		<= Sidebar $mol_view
 			sub /
-				<= Head $mol_view
+				<= SDHead $mol_view
 					sub /
 						<= Sync $giper_baza_status
 						<= Lights $mol_lights_toggle
 						<= IconS $mol_check_icon
 							Icon <= ico_left $mol_icon_page_layout_sidebar_left
 							checked? <=> sidebar_hidden? 
-		<= Body $mol_view
-			sub /
-				<= IconB $mol_check_icon
-					Icon <= ico_r $mol_icon_page_layout_sidebar_left
-					checked? <=> sidebar_hidden? 
+		<= Body $mol_page
+			head /
+				<= BHead $mol_view
+					sub /
+						<= IconB $mol_check_icon
+							Icon <= ico_r $mol_icon_page_layout_sidebar_left
+							checked? <=> sidebar_hidden? 
 
