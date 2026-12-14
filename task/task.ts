@@ -1,9 +1,4 @@
 namespace $ {
-	export class $bog_moldoist_task_list extends $giper_baza_dict.with({
-		Tasks: $giper_baza_list_link.to( ()=>  $bog_moldoist_task),
-	}) {
-	}
-
 	
 	export type $bog_moldoist_task_priorities = keyof ReturnType< $bog_moldoist_task_priority['priorityes'] >
 	
