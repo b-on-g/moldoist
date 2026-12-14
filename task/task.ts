@@ -9,7 +9,7 @@ namespace $ {
 		SubTasks: $giper_baza_list_link.to( ()=>  $bog_moldoist_task),
 		// Project: -- отд таблица
 		Date: $giper_baza_atom_time,
-		Priority: $giper_baza_atom.of($mol_schema_lazy (() => $mol_schema_enum(Object.keys($bog_moldoist_task_priority.make({}).priorityes())as readonly $bog_moldoist_task_priorities[] ) ) ),
+		Priority: $giper_baza_atom.of($mol_schema_lazy< $bog_moldoist_task_priorities >(() => $mol_schema_enum(Object.keys($bog_moldoist_task_priority.make({}).priorityes())as readonly $bog_moldoist_task_priorities[] ) ) ),
 		// Comments: --- отд таблица
 	}) {
 	}
