@@ -1,3 +1,13 @@
 {
-	"$bog_moldoist_title": "MolDoist"
+	"$bog_moldoist_task_priority_priorityes_P1": "Critical",
+	"$bog_moldoist_task_priority_priorityes_P2": "High",
+	"$bog_moldoist_task_priority_priorityes_P3": "Normal",
+	"$bog_moldoist_task_priority_priorityes_P4": "Low",
+	"$bog_moldoist_title": "MolDoist",
+	"$mol_lights_toggle_hint": "Toggle lights",
+	"$mol_search_Clear_hint": "Clear",
+	"$mol_search_hint": "Search...",
+	"$mol_select_filter_hint": "Filter..",
+	"$mol_select_hint": "Pick..",
+	"$mol_select_no_options_message": "No options"
 }
