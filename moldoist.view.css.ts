@@ -18,8 +18,8 @@ namespace $.$$ {
 			maxWidth: '280px',
 			height: '100vh',
 			backgroundColor: '#272624',
-			'[class]': {
-					active: {
+			'@': {
+					'mol_view_hidden="true"': {
 						display: 'none',
 					},
 				},
