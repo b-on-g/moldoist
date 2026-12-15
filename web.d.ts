@@ -1960,7 +1960,8 @@ declare namespace $ {
 }
 
 declare namespace $ {
-    class $mol_file_base extends $mol_object {
+    type Change_type = 'change' | 'rename' | 'unknown';
+    export class $mol_file_base extends $mol_object {
         static absolute<This extends typeof $mol_file_base>(this: This, path: string): InstanceType<This>;
         static relative<This extends typeof $mol_file_base>(this: This, path: string): InstanceType<This>;
         static base: string;
@@ -1969,22 +1970,24 @@ declare namespace $ {
         exists_cut(): boolean;
         protected root(): boolean;
         protected stat(next?: $mol_file_stat | null, virt?: 'virt'): $mol_file_stat | null;
-        protected static changed: Set<$mol_file_base>;
-        protected static frame: null | $mol_after_timeout;
-        protected static changed_add(type: 'change' | 'rename', path: string): void;
+        protected static changed: Map<$mol_file_base, Change_type>;
+        protected static frame: null | undefined | $mol_after_timeout;
+        protected static watching: boolean;
+        protected static changed_add(type: Change_type, path: string): void;
         /**
          * Должно быть больше, чем время между событиями от вотчера при записи внешним процессом.
          * Иначе запуск ресетов паралельно с изменением может привести к неконсистентности.
          */
         static watch_debounce(): number;
         static flush(): void;
-        protected static watching: boolean;
         protected static lock: $mol_lock;
         protected static watch_off(path: string): void;
         static unwatched<Result>(side_effect: () => Result, affected_dir: string): Result;
-        reset(): void;
+        created(): Date | null;
         modified(): Date | null;
         version(reset?: null): string;
+        protected version_make(time?: number | bigint): string;
+        reset(): void;
         protected info(path: string): null | $mol_file_stat;
         protected ensure(): void;
         protected drop(): void;
@@ -2000,15 +2003,10 @@ declare namespace $ {
             start?: number;
         }): WritableStream<Uint8Array<ArrayBuffer>>;
         buffer(next?: Uint8Array<ArrayBuffer>): Uint8Array<ArrayBuffer>;
-        stat_make(size: number): {
-            readonly type: "file";
-            readonly size: number;
-            readonly atime: Date;
-            readonly mtime: Date;
-            readonly ctime: Date;
-        };
+        stat_make(size: number, now?: number): $mol_file_stat;
         clone(to: string): this | null;
-        watcher(): null | {
+        watcher(reset?: null): null | {
+            created: number | bigint;
             destructor(): void;
         };
         exists(next?: boolean): boolean;
@@ -2017,24 +2015,24 @@ declare namespace $ {
         ext(): string;
         text(next?: string, virt?: 'virt'): string;
         text_int(next?: string, virt?: 'virt'): string;
-        sub(reset?: null): this[];
+        sub(): this[];
         resolve(path: string): this;
         relate(base?: $mol_file_base): string;
         find(include?: RegExp, exclude?: RegExp): this[];
-        size(): number;
+        size(): number | bigint;
         toJSON(): string;
         open(...modes: readonly $mol_file_transaction_mode[]): $mol_file_transaction;
     }
+    export {};
 }
 
 declare namespace $ {
     type $mol_file_type = 'file' | 'dir' | 'link';
     interface $mol_file_stat {
         type: $mol_file_type;
-        size: number;
-        atime: Date;
-        mtime: Date;
-        ctime: Date;
+        size: number | bigint;
+        modified: number | bigint;
+        created: number | bigint;
     }
     class $mol_file extends $mol_file_base {
     }
@@ -2182,6 +2180,7 @@ declare namespace $ {
         protected drop(): void;
         protected copy(to: string): void;
         protected kids(): this[];
+        protected webdav_stat_make(prop_stat: ChildNode): $mol_file_stat;
         readable(opts: {
             start?: number;
             end?: number;
@@ -35525,6 +35524,15 @@ declare namespace $ {
 //# sourceMappingURL=left.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_plus extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=plus.view.tree.d.ts.map
+declare namespace $ {
+
 	type $mol_view__dom_name_mol_page_1 = $mol_type_enforce<
 		string
 		,
@@ -37524,15 +37532,6 @@ declare namespace $.$$ {
 declare namespace $ {
 }
 
-declare namespace $ {
-
-	export class $mol_icon_plus extends $mol_icon {
-		path( ): string
-	}
-	
-}
-
-//# sourceMappingURL=plus.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_drag extends $mol_ghost {
@@ -47688,22 +47687,27 @@ declare namespace $ {
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_check_icon__Icon_bog_moldoist_6 = $mol_type_enforce<
-		ReturnType< $bog_moldoist['ico_r'] >
-		,
-		ReturnType< $mol_check_icon['Icon'] >
-	>
-	type $mol_check_icon__checked_bog_moldoist_7 = $mol_type_enforce<
-		ReturnType< $bog_moldoist['sidebar_hidden'] >
-		,
-		ReturnType< $mol_check_icon['checked'] >
-	>
-	type $mol_view__sub_bog_moldoist_8 = $mol_type_enforce<
+	type $mol_view__sub_bog_moldoist_6 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_page__head_bog_moldoist_9 = $mol_type_enforce<
+	type $mol_check_icon__Icon_bog_moldoist_7 = $mol_type_enforce<
+		ReturnType< $bog_moldoist['ico_r'] >
+		,
+		ReturnType< $mol_check_icon['Icon'] >
+	>
+	type $mol_check_icon__checked_bog_moldoist_8 = $mol_type_enforce<
+		ReturnType< $bog_moldoist['sidebar_hidden'] >
+		,
+		ReturnType< $mol_check_icon['checked'] >
+	>
+	type $mol_view__sub_bog_moldoist_9 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_page__head_bog_moldoist_10 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['head'] >
@@ -47718,6 +47722,9 @@ declare namespace $ {
 		ico_left( ): $mol_icon_page_layout_sidebar_left
 		IconS( ): $mol_check_icon
 		SDHead( ): $mol_view
+		AddTaskIcon( ): $mol_icon_plus
+		addTaskText( ): string
+		AddTask( ): $mol_view
 		Sidebar( ): $mol_view
 		ico_r( ): $mol_icon_page_layout_sidebar_left
 		IconB( ): $mol_check_icon

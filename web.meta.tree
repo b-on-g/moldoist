@@ -159,6 +159,8 @@
 	pack player git \https://github.com/giper-dev/player.git
 	pack search git \https://github.com/giper-dev/search.git
 	pack web git \https://github.com/giper-dev/web.git
+\/mol/file
+	include \mol/file/test
 \/giper/baza/glob
 	deploy \giper/baza/glob/glob.baza
 \/hyoo

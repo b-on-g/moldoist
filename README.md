@@ -1,19 +1,5 @@
-# bog
-
-Реестр паков организации [b-on-g](https://github.com/b-on-g).
-
-Сам код здесь не лежит: каждый модуль — отдельный репозиторий, перечисленный
-в `bog.meta.tree`. MAM разворачивает их в подпапки при сборке.
-
-## Как подключить
-
+# старт гипер базы for win
 ```bash
-git clone https://github.com/hyoo-ru/mam.git
-cd mam
-npm install
-npx mam bog/<module>
+npm start giper\baza\app\run 
+node .\giper\baza\app\run\-\node.js port=9090
 ```
-
-## Лицензия
-
-MIT, см. [LICENSE](./LICENSE).

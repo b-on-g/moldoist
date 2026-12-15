@@ -399,6 +399,8 @@ $mol_lights_toggle $mol_check_icon
 
 $mol_icon_page_layout_sidebar_left $mol_icon path \M6,2H18A2,2 0 0,1 20,4V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2M6,8V16H10V8H6Z
 
+$mol_icon_plus $mol_icon path \M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z
+
 $mol_page $mol_view
 	dom_name \article
 	attr *
@@ -433,7 +435,7 @@ $bog_moldoist $mol_view
 			Icon <= favicon_icon $mol_icon_checkbox_marked_circle_auto_outline
 	attr *
 		^
-		moldoist_sidebar_hidden <= sidebar_hidden? true
+		moldoist_sidebar_hidden <= sidebar_hidden? false
 	sub /
 		<= Sidebar $mol_view
 			sub /
@@ -444,14 +446,17 @@ $bog_moldoist $mol_view
 						<= IconS $mol_check_icon
 							Icon <= ico_left $mol_icon_page_layout_sidebar_left
 							checked? <=> sidebar_hidden? 
+				<= AddTask $mol_view
+					sub /
+						<= AddTaskIcon $mol_icon_plus
+						<= addTaskText \Add task
 		<= Body $mol_page
 			head /
 				<= BHead $mol_view
 					sub /
 						<= IconB $mol_check_icon
 							Icon <= ico_r $mol_icon_page_layout_sidebar_left
-							checked? <=> sidebar_hidden? 
-
+							checked? <=> sidebar_hidden?
 
 $bog_moldoist_task_priority $mol_select
 	Filter null
