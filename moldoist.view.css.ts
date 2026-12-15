@@ -9,6 +9,17 @@ namespace $.$$ {
 			},
 			flex: { direction: 'column' },
 		},
+		AddTask: {
+			color: '#cd7f30',
+		},
+		AddTaskIcon: {
+			width: '24px',
+			height: '24px',
+			borderRadius: '50%',
+			backgroundColor: '#cd7f30',
+			color: '#0b1e2a',// colorSidebar
+			marginRight: '10px',
+	    },
 		SDHead: {
 			justifyContent: 'space-between',
 		},

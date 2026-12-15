@@ -6,7 +6,7 @@ $bog_moldoist $mol_view
 			Icon <= favicon_icon $mol_icon_checkbox_marked_circle_auto_outline
 	attr *
 		^
-		moldoist_sidebar_hidden <= sidebar_hidden? true
+		moldoist_sidebar_hidden <= sidebar_hidden? false
 	sub /
 		<= Sidebar $mol_view
 			sub /
@@ -17,11 +17,14 @@ $bog_moldoist $mol_view
 						<= IconS $mol_check_icon
 							Icon <= ico_left $mol_icon_page_layout_sidebar_left
 							checked? <=> sidebar_hidden? 
+				<= AddTask $mol_view
+					sub /
+						<= AddTaskIcon $mol_icon_plus
+						<= addTaskText \Add task
 		<= Body $mol_page
 			head /
 				<= BHead $mol_view
 					sub /
 						<= IconB $mol_check_icon
 							Icon <= ico_r $mol_icon_page_layout_sidebar_left
-							checked? <=> sidebar_hidden? 
-
+							checked? <=> sidebar_hidden?
