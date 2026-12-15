@@ -19366,7 +19366,7 @@ var $;
 			return "Add task";
 		}
 		AddTask(){
-			const obj = new this.$.$mol_view();
+			const obj = new this.$.$mol_button_minor();
 			(obj.sub) = () => ([(this.AddTaskIcon()), (this.addTaskText())]);
 			return obj;
 		}
@@ -19809,6 +19809,7 @@ var $;
     (function ($$) {
         $mol_style_define($bog_moldoist, {
             Sidebar: {
+                padding: '10px',
                 width: '280px',
                 maxWidth: '280px',
                 height: '100vh',
@@ -19824,9 +19825,10 @@ var $;
                 width: '24px',
                 height: '24px',
                 borderRadius: '50%',
-                backgroundColor: '#cd7f30',
-                color: '#0b1e2a', // colorSidebar
+                color: 'inherit', // colorSidebar
                 marginRight: '10px',
+                backgroundColor: 'currentColor',
+                fill: '#0b1e2a',
             },
             SDHead: {
                 justifyContent: 'space-between',

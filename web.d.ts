@@ -47682,10 +47682,10 @@ declare namespace $ {
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__sub_bog_moldoist_5 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_moldoist_5 = $mol_type_enforce<
 		readonly(any)[]
 		,
-		ReturnType< $mol_view['sub'] >
+		ReturnType< $mol_button_minor['sub'] >
 	>
 	type $mol_view__sub_bog_moldoist_6 = $mol_type_enforce<
 		readonly(any)[]
@@ -47724,7 +47724,7 @@ declare namespace $ {
 		SDHead( ): $mol_view
 		AddTaskIcon( ): $mol_icon_plus
 		addTaskText( ): string
-		AddTask( ): $mol_view
+		AddTask( ): $mol_button_minor
 		Sidebar( ): $mol_view
 		ico_r( ): $mol_icon_page_layout_sidebar_left
 		IconB( ): $mol_check_icon

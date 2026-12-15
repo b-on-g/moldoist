@@ -446,7 +446,7 @@ $bog_moldoist $mol_view
 						<= IconS $mol_check_icon
 							Icon <= ico_left $mol_icon_page_layout_sidebar_left
 							checked? <=> sidebar_hidden? 
-				<= AddTask $mol_view
+				<= AddTask $mol_button_minor
 					sub /
 						<= AddTaskIcon $mol_icon_plus
 						<= addTaskText \Add task
