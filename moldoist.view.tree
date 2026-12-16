@@ -29,5 +29,5 @@ $bog_moldoist $mol_view
 							Icon <= ico_r $mol_icon_page_layout_sidebar_left
 							checked? <=> sidebar_hidden? 
 			- body /
-			- 	<= Row* $bog_moldoist_task_row
+				<= Row* $bog_moldoist_task_row
 
