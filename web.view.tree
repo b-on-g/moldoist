@@ -403,7 +403,7 @@ $mol_icon_plus $mol_icon path \M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z
 
 $bog_moldoist_button_icon $mol_button_minor
 	sub /
-		<= Icon <= Name $mol_icon_plus 
+		<= Icon $mol_icon_plus 
 		<= Title <= Text @ \Add task
 
 $mol_page $mol_view

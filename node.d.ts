@@ -38807,8 +38807,7 @@ declare namespace $ {
 declare namespace $ {
 
 	export class $bog_moldoist_button_icon extends $mol_button_minor {
-		Name( ): $mol_icon_plus
-		Icon( ): ReturnType< $bog_moldoist_button_icon['Name'] >
+		Icon( ): $mol_icon_plus
 		Text( ): string
 		Title( ): ReturnType< $bog_moldoist_button_icon['Text'] >
 		sub( ): readonly(any)[]

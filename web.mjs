@@ -17711,12 +17711,9 @@ var $;
 
 ;
 	($.$bog_moldoist_button_icon) = class $bog_moldoist_button_icon extends ($.$mol_button_minor) {
-		Name(){
+		Icon(){
 			const obj = new this.$.$mol_icon_plus();
 			return obj;
-		}
-		Icon(){
-			return (this.Name());
 		}
 		Text(){
 			return (this.$.$mol_locale.text("$bog_moldoist_button_icon_Text"));
@@ -17728,7 +17725,7 @@ var $;
 			return [(this.Icon()), (this.Title())];
 		}
 	};
-	($mol_mem(($.$bog_moldoist_button_icon.prototype), "Name"));
+	($mol_mem(($.$bog_moldoist_button_icon.prototype), "Icon"));
 
 
 ;
@@ -17743,7 +17740,7 @@ var $;
     (function ($$) {
         $mol_style_define($bog_moldoist_button_icon, {
             color: '#cd7f30',
-            Icon: {
+            $mol_icon: {
                 width: '24px',
                 height: '24px',
                 borderRadius: '50%',
