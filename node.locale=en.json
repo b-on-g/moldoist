@@ -1,8 +1,10 @@
 {
+	"$bog_moldoist_button_icon_Text": "Add task",
 	"$bog_moldoist_task_priority_priorityes_P1": "Critical",
 	"$bog_moldoist_task_priority_priorityes_P2": "High",
 	"$bog_moldoist_task_priority_priorityes_P3": "Normal",
 	"$bog_moldoist_task_priority_priorityes_P4": "Low",
+	"$bog_moldoist_text": "Add task2",
 	"$bog_moldoist_title": "MolDoist",
 	"$mol_lights_toggle_hint": "Toggle lights",
 	"$mol_search_Clear_hint": "Clear",

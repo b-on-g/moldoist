@@ -19095,6 +19095,53 @@ var $;
 
 
 ;
+	($.$bog_moldoist_button_icon) = class $bog_moldoist_button_icon extends ($.$mol_button_minor) {
+		Name(){
+			const obj = new this.$.$mol_icon_plus();
+			return obj;
+		}
+		Icon(){
+			return (this.Name());
+		}
+		Text(){
+			return (this.$.$mol_locale.text("$bog_moldoist_button_icon_Text"));
+		}
+		Title(){
+			return (this.Text());
+		}
+		sub(){
+			return [(this.Icon()), (this.Title())];
+		}
+	};
+	($mol_mem(($.$bog_moldoist_button_icon.prototype), "Name"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        $mol_style_define($bog_moldoist_button_icon, {
+            color: '#cd7f30',
+            Icon: {
+                width: '24px',
+                height: '24px',
+                borderRadius: '50%',
+                color: 'inherit', // colorSidebar
+                marginRight: '10px',
+                backgroundColor: 'currentColor',
+                fill: '#0b1e2a',
+            }
+        });
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
 	($.$mol_page) = class $mol_page extends ($.$mol_view) {
 		tabindex(){
 			return -1;
@@ -19358,16 +19405,17 @@ var $;
 			]);
 			return obj;
 		}
-		AddTaskIcon(){
+		text(){
+			return (this.$.$mol_locale.text("$bog_moldoist_text"));
+		}
+		ico(){
 			const obj = new this.$.$mol_icon_plus();
 			return obj;
 		}
-		addTaskText(){
-			return "Add task";
-		}
 		AddTask(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.sub) = () => ([(this.AddTaskIcon()), (this.addTaskText())]);
+			const obj = new this.$.$bog_moldoist_button_icon();
+			(obj.Text) = () => ((this.text()));
+			(obj.Icon) = () => ((this.ico()));
 			return obj;
 		}
 		Sidebar(){
@@ -19417,7 +19465,7 @@ var $;
 	($mol_mem(($.$bog_moldoist.prototype), "ico_left"));
 	($mol_mem(($.$bog_moldoist.prototype), "IconS"));
 	($mol_mem(($.$bog_moldoist.prototype), "SDHead"));
-	($mol_mem(($.$bog_moldoist.prototype), "AddTaskIcon"));
+	($mol_mem(($.$bog_moldoist.prototype), "ico"));
 	($mol_mem(($.$bog_moldoist.prototype), "AddTask"));
 	($mol_mem(($.$bog_moldoist.prototype), "Sidebar"));
 	($mol_mem(($.$bog_moldoist.prototype), "ico_r"));
@@ -19774,7 +19822,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/moldoist/moldoist.css", "[mol_theme=\"$mol_theme_light\"] {\n\t--mol_theme_back: #ebded4;\n}\n");
+    $mol_style_attach("bog/moldoist/moldoist.css", ":root,\n[mol_theme] {\n\t--mol_theme_back: var(--background);\n\t--mol_theme_background: var(--background);\n\t--mol_theme_card: var(--surface);\n\t--mol_theme_field: var(--surface);\n\t--mol_theme_text: var(--text);\n\t--mol_theme_control: var(--primary);\n\t--mol_theme_current: var(--secondary);\n\t--mol_theme_special: var(--secondary);\n\t--mol_theme_focus: var(--primary);\n}\n\n/* Light mode */\n:root,\n[mol_theme='$mol_theme_light'],\n[data-theme='light'] {\n\t--background: #ffffff;\n\t--surface: #f5f5f5;\n\t--primary: #2196f3;\n\t--secondary: #ff9800;\n\t--text: #212121;\n\n\t--mol_theme_luma: 1;\n\t--mol_theme_image: none;\n\t--mol_theme_spirit: #ffffffbf;\n\t--mol_theme_hover: #2196f31a;\n\t--mol_theme_shade: #666666;\n\t--mol_theme_line: #21212126;\n}\n\n/* System dark mode */\n@media (prefers-color-scheme: dark) {\n\t:root:not([mol_theme='$mol_theme_light']):not([data-theme='light']) {\n\t\t--background: #121212;\n\t\t--surface: #1e1e1e;\n\t\t--primary: #67b0eb;\n\t\t--secondary: #eda945;\n\t\t--text: #dedede;\n\n\t\t--mol_theme_luma: -1;\n\t\t--mol_theme_image: invert(1) hue-rotate(180deg);\n\t\t--mol_theme_spirit: #000000bf;\n\t\t--mol_theme_hover: #67b0eb1a;\n\t\t--mol_theme_shade: #aaaaaa;\n\t\t--mol_theme_line: #dedede26;\n\t}\n}\n\n/* Explicit dark mode */\n[mol_theme='$mol_theme_dark'],\n[data-theme='dark'] {\n\t--background: #121212;\n\t--surface: #1e1e1e;\n\t--primary: #67b0eb;\n\t--secondary: #eda945;\n\t--text: #dedede;\n\n\t--mol_theme_luma: -1;\n\t--mol_theme_image: invert(1) hue-rotate(180deg);\n\t--mol_theme_spirit: #000000bf;\n\t--mol_theme_hover: #67b0eb1a;\n\t--mol_theme_shade: #aaaaaa;\n\t--mol_theme_line: #dedede26;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -19817,18 +19865,6 @@ var $;
                     color: $mol_theme.card,
                 },
                 flex: { direction: 'column' },
-            },
-            AddTask: {
-                color: '#cd7f30',
-            },
-            AddTaskIcon: {
-                width: '24px',
-                height: '24px',
-                borderRadius: '50%',
-                color: 'inherit', // colorSidebar
-                marginRight: '10px',
-                backgroundColor: 'currentColor',
-                fill: '#0b1e2a',
             },
             SDHead: {
                 justifyContent: 'space-between',

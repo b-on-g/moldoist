@@ -38806,6 +38806,22 @@ declare namespace $ {
 //# sourceMappingURL=plus.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $bog_moldoist_button_icon extends $mol_button_minor {
+		Name( ): $mol_icon_plus
+		Icon( ): ReturnType< $bog_moldoist_button_icon['Name'] >
+		Text( ): string
+		Title( ): ReturnType< $bog_moldoist_button_icon['Text'] >
+		sub( ): readonly(any)[]
+	}
+	
+}
+
+//# sourceMappingURL=icon.view.tree.d.ts.map
+declare namespace $.$$ {
+}
+
+declare namespace $ {
+
 	type $mol_view__dom_name_mol_page_1 = $mol_type_enforce<
 		string
 		,
@@ -41297,32 +41313,37 @@ declare namespace $ {
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__sub_bog_moldoist_5 = $mol_type_enforce<
-		readonly(any)[]
+	type $bog_moldoist_button_icon__Text_bog_moldoist_5 = $mol_type_enforce<
+		ReturnType< $bog_moldoist['text'] >
 		,
-		ReturnType< $mol_button_minor['sub'] >
+		ReturnType< $bog_moldoist_button_icon['Text'] >
 	>
-	type $mol_view__sub_bog_moldoist_6 = $mol_type_enforce<
+	type $bog_moldoist_button_icon__Icon_bog_moldoist_6 = $mol_type_enforce<
+		ReturnType< $bog_moldoist['ico'] >
+		,
+		ReturnType< $bog_moldoist_button_icon['Icon'] >
+	>
+	type $mol_view__sub_bog_moldoist_7 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_check_icon__Icon_bog_moldoist_7 = $mol_type_enforce<
+	type $mol_check_icon__Icon_bog_moldoist_8 = $mol_type_enforce<
 		ReturnType< $bog_moldoist['ico_r'] >
 		,
 		ReturnType< $mol_check_icon['Icon'] >
 	>
-	type $mol_check_icon__checked_bog_moldoist_8 = $mol_type_enforce<
+	type $mol_check_icon__checked_bog_moldoist_9 = $mol_type_enforce<
 		ReturnType< $bog_moldoist['sidebar_hidden'] >
 		,
 		ReturnType< $mol_check_icon['checked'] >
 	>
-	type $mol_view__sub_bog_moldoist_9 = $mol_type_enforce<
+	type $mol_view__sub_bog_moldoist_10 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_page__head_bog_moldoist_10 = $mol_type_enforce<
+	type $mol_page__head_bog_moldoist_11 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['head'] >
@@ -41337,9 +41358,9 @@ declare namespace $ {
 		ico_left( ): $mol_icon_page_layout_sidebar_left
 		IconS( ): $mol_check_icon
 		SDHead( ): $mol_view
-		AddTaskIcon( ): $mol_icon_plus
-		addTaskText( ): string
-		AddTask( ): $mol_button_minor
+		text( ): string
+		ico( ): $mol_icon_plus
+		AddTask( ): $bog_moldoist_button_icon
 		Sidebar( ): $mol_view
 		ico_r( ): $mol_icon_page_layout_sidebar_left
 		IconB( ): $mol_check_icon
