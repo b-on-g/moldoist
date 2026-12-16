@@ -2,7 +2,7 @@ namespace $.$$ {
 	$mol_style_define($bog_moldoist_button_icon, {
 		color: '#cd7f30',
 		
-		Icon: {
+		$mol_icon: {
 			width: '24px',
 			height: '24px',
 			borderRadius: '50%',
