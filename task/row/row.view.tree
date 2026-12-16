@@ -1,4 +1,5 @@
 $bog_moldoist_task_row $mol_row
+	task null
 	sub /
 		<= Checkbox $mol_check_box
 			checked? <=> done? false

@@ -1,4 +1,4 @@
 $bog_moldoist_button_icon $mol_button_minor
 	sub /
-		<= Icon <= Name $mol_icon_plus 
-		<= Title <= Text @ \Add task
+		<= Icon $mol_icon_plus 
+		<= Text @ \Add task
