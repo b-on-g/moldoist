@@ -1,8 +1,4 @@
 $bog_moldoist_button_icon $mol_button_minor
 	sub /
 		<= Icon $mol_icon_plus 
-<<<<<<< HEAD
 		<= Text @ \Add task
-=======
-		<= Title <= Text @ \Add task
->>>>>>> 892106810256212f8efdcc7ab8f32d55808c4592

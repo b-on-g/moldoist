@@ -8,14 +8,11 @@ namespace $.$$ {
 		}
 		
 		tasks() {
-			return this.storage().Tasks(null)?.remote_list()
+			return this.storage().Tasks(null)?.remote_list() ?? []
 		} 
+		
 		task_add() {
-			if (!this.tasks()) {
-			
-			} 
-			return $giper_baza_list_link.make()
-			
+			return this.storage().Tasks('auto')?.make(null)
 		}
 		
 	}

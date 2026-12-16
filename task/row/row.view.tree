@@ -5,7 +5,9 @@ $bog_moldoist_task_row $mol_row
 			checked? <=> done? false
 			hint @ \Just do it
 		<= Title $mol_view
-			sub <= task_title \
+			sub /
+				<= task_title \
 		<= Descr $mol_view
-			sub <= descr_title \
+			sub /
+				<= descr_title \
 				

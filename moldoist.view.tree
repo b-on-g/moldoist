@@ -22,6 +22,7 @@ $bog_moldoist $mol_view
 					Text <= text @ \Add task2
 					Icon <= ico $mol_icon_plus
 				<= List $bog_moldoist_task_list
+					tasks <= tasks /
 		<= Body $mol_page
 			head /
 				<= BHead $mol_view
