@@ -18,8 +18,10 @@ $bog_moldoist $mol_view
 							Icon <= ico_left $mol_icon_page_layout_sidebar_left
 							checked? <=> sidebar_hidden? 
 				<= AddTask $bog_moldoist_button_icon
+					click? <=> task_add? null
 					Text <= text @ \Add task2
 					Icon <= ico $mol_icon_plus
+				<= List $bog_moldoist_task_list
 		<= Body $mol_page
 			head /
 				<= BHead $mol_view
