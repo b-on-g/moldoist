@@ -3,4 +3,8 @@ $bog_moldoist_task_row $mol_row
 		<= Checkbox $mol_check_box
 			checked? <=> done? false
 			hint @ \Just do it
-		<= task_input? \
+		<= Title $mol_view
+			sub <= task_title \
+		<= Descr $mol_view
+			sub <= descr_title \
+				
