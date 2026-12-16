@@ -19094,11 +19094,8 @@ var $;
 		Text(){
 			return (this.$.$mol_locale.text("$bog_moldoist_button_icon_Text"));
 		}
-		Title(){
-			return (this.Text());
-		}
 		sub(){
-			return [(this.Icon()), (this.Title())];
+			return [(this.Icon()), (this.Text())];
 		}
 	};
 	($mol_mem(($.$bog_moldoist_button_icon.prototype), "Icon"));
@@ -19115,352 +19112,19 @@ var $;
     var $$;
     (function ($$) {
         $mol_style_define($bog_moldoist_button_icon, {
-            color: '#cd7f30',
+            color: $mol_theme.text,
             $mol_icon: {
                 width: '24px',
                 height: '24px',
                 borderRadius: '50%',
-                color: 'inherit', // colorSidebar
                 marginRight: '10px',
-                backgroundColor: 'currentColor',
-                fill: '#0b1e2a',
+                backgroundColor: 'transparent',
+                color: $mol_theme.text,
+                fill: 'currentColor',
             }
         });
     })($$ = $.$$ || ($.$$ = {}));
 })($ || ($ = {}));
-
-;
-	($.$mol_page) = class $mol_page extends ($.$mol_view) {
-		tabindex(){
-			return -1;
-		}
-		Logo(){
-			return null;
-		}
-		title_content(){
-			return [(this.Logo()), (this.title())];
-		}
-		Title(){
-			const obj = new this.$.$mol_view();
-			(obj.dom_name) = () => ("h1");
-			(obj.sub) = () => ((this.title_content()));
-			return obj;
-		}
-		tools(){
-			return [];
-		}
-		Tools(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ((this.tools()));
-			return obj;
-		}
-		head(){
-			return [(this.Title()), (this.Tools())];
-		}
-		Head(){
-			const obj = new this.$.$mol_view();
-			(obj.minimal_height) = () => (64);
-			(obj.dom_name) = () => ("header");
-			(obj.sub) = () => ((this.head()));
-			return obj;
-		}
-		body_scroll_top(next){
-			return (this.Body().scroll_top(next));
-		}
-		body(){
-			return [];
-		}
-		Body_content(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ((this.body()));
-			return obj;
-		}
-		body_content(){
-			return [(this.Body_content())];
-		}
-		Body(){
-			const obj = new this.$.$mol_scroll();
-			(obj.sub) = () => ((this.body_content()));
-			return obj;
-		}
-		foot(){
-			return [];
-		}
-		Foot(){
-			const obj = new this.$.$mol_view();
-			(obj.dom_name) = () => ("footer");
-			(obj.sub) = () => ((this.foot()));
-			return obj;
-		}
-		dom_name(){
-			return "article";
-		}
-		attr(){
-			return {...(super.attr()), "tabIndex": (this.tabindex())};
-		}
-		sub(){
-			return [
-				(this.Head()), 
-				(this.Body()), 
-				(this.Foot())
-			];
-		}
-	};
-	($mol_mem(($.$mol_page.prototype), "Title"));
-	($mol_mem(($.$mol_page.prototype), "Tools"));
-	($mol_mem(($.$mol_page.prototype), "Head"));
-	($mol_mem(($.$mol_page.prototype), "Body_content"));
-	($mol_mem(($.$mol_page.prototype), "Body"));
-	($mol_mem(($.$mol_page.prototype), "Foot"));
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        const { per, rem } = $mol_style_unit;
-        const { hsla, blur } = $mol_style_func;
-        $mol_style_define($mol_page, {
-            display: 'flex',
-            flex: {
-                basis: 'auto',
-                direction: 'column',
-            },
-            alignSelf: 'stretch',
-            maxWidth: per(100),
-            maxHeight: per(100),
-            boxSizing: 'border-box',
-            color: $mol_theme.text,
-            ':focus': {
-                outline: 'none',
-            },
-            Head: {
-                display: 'flex',
-                flexWrap: 'wrap',
-                justifyContent: 'flex-end',
-                flex: 'none',
-                margin: 0,
-                minHeight: rem(4),
-                padding: $mol_gap.block,
-                background: {
-                    color: $mol_theme.card,
-                },
-                border: {
-                    radius: $mol_gap.round,
-                },
-                box: {
-                    shadow: [
-                        [0, `-0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
-                        [0, `0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
-                    ],
-                },
-                '@media': {
-                    'print': {
-                        box: {
-                            shadow: [[0, `1px`, 0, 0, hsla(0, 0, 0, .25)]],
-                        },
-                    },
-                },
-            },
-            Title: {
-                minHeight: rem(2),
-                margin: 0,
-                padding: $mol_gap.text,
-                gap: $mol_gap.text,
-                wordBreak: 'normal',
-                textShadow: '0 0',
-                font: {
-                    size: 'inherit',
-                    weight: 'normal',
-                },
-                flex: {
-                    grow: 1,
-                    shrink: 1,
-                    basis: 'auto',
-                },
-            },
-            Tools: {
-                flex: {
-                    basis: 'auto',
-                    grow: 0,
-                    shrink: 1,
-                },
-                display: 'flex',
-                justifyContent: 'flex-end',
-                alignItems: 'flex-start',
-                flexWrap: 'wrap',
-                '@media': {
-                    'print': {
-                        display: 'none',
-                    },
-                },
-            },
-            Body: {
-                flex: {
-                    grow: 1000,
-                    shrink: 1,
-                    basis: per(100),
-                },
-            },
-            Body_content: {
-                padding: $mol_gap.block,
-                minHeight: 0,
-                minWidth: 0,
-                flex: {
-                    direction: 'column',
-                    shrink: 1,
-                    grow: 1,
-                },
-                justify: {
-                    self: 'stretch',
-                },
-            },
-            Foot: {
-                display: 'flex',
-                justifyContent: 'space-between',
-                flex: 'none',
-                margin: 0,
-                background: {
-                    color: $mol_theme.card,
-                },
-                border: {
-                    radius: $mol_gap.round,
-                },
-                box: {
-                    shadow: [
-                        [0, `-0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
-                        [0, `0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
-                    ],
-                },
-                padding: $mol_gap.block,
-                ':empty': {
-                    display: 'none',
-                },
-            },
-        });
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-	($.$bog_moldoist) = class $bog_moldoist extends ($.$mol_view) {
-		Theme(){
-			const obj = new this.$.$mol_theme_auto();
-			return obj;
-		}
-		favicon_icon(){
-			const obj = new this.$.$mol_icon_checkbox_marked_circle_auto_outline();
-			return obj;
-		}
-		Favicon(){
-			const obj = new this.$.$bog_favicon();
-			(obj.Icon) = () => ((this.favicon_icon()));
-			return obj;
-		}
-		sidebar_hidden(next){
-			if(next !== undefined) return next;
-			return false;
-		}
-		Sync(){
-			const obj = new this.$.$giper_baza_status();
-			return obj;
-		}
-		Lights(){
-			const obj = new this.$.$mol_lights_toggle();
-			return obj;
-		}
-		ico_left(){
-			const obj = new this.$.$mol_icon_page_layout_sidebar_left();
-			return obj;
-		}
-		IconS(){
-			const obj = new this.$.$mol_check_icon();
-			(obj.Icon) = () => ((this.ico_left()));
-			(obj.checked) = (next) => ((this.sidebar_hidden(next)));
-			return obj;
-		}
-		SDHead(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([
-				(this.Sync()), 
-				(this.Lights()), 
-				(this.IconS())
-			]);
-			return obj;
-		}
-		text(){
-			return (this.$.$mol_locale.text("$bog_moldoist_text"));
-		}
-		ico(){
-			const obj = new this.$.$mol_icon_plus();
-			return obj;
-		}
-		AddTask(){
-			const obj = new this.$.$bog_moldoist_button_icon();
-			(obj.Text) = () => ((this.text()));
-			(obj.Icon) = () => ((this.ico()));
-			return obj;
-		}
-		Sidebar(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.SDHead()), (this.AddTask())]);
-			return obj;
-		}
-		ico_r(){
-			const obj = new this.$.$mol_icon_page_layout_sidebar_left();
-			return obj;
-		}
-		IconB(){
-			const obj = new this.$.$mol_check_icon();
-			(obj.Icon) = () => ((this.ico_r()));
-			(obj.checked) = (next) => ((this.sidebar_hidden(next)));
-			return obj;
-		}
-		BHead(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.IconB())]);
-			return obj;
-		}
-		Body(){
-			const obj = new this.$.$mol_page();
-			(obj.head) = () => ([(this.BHead())]);
-			return obj;
-		}
-		title(){
-			return (this.$.$mol_locale.text("$bog_moldoist_title"));
-		}
-		plugins(){
-			return [(this.Theme()), (this.Favicon())];
-		}
-		attr(){
-			return {...(super.attr()), "moldoist_sidebar_hidden": (this.sidebar_hidden())};
-		}
-		sub(){
-			return [(this.Sidebar()), (this.Body())];
-		}
-	};
-	($mol_mem(($.$bog_moldoist.prototype), "Theme"));
-	($mol_mem(($.$bog_moldoist.prototype), "favicon_icon"));
-	($mol_mem(($.$bog_moldoist.prototype), "Favicon"));
-	($mol_mem(($.$bog_moldoist.prototype), "sidebar_hidden"));
-	($mol_mem(($.$bog_moldoist.prototype), "Sync"));
-	($mol_mem(($.$bog_moldoist.prototype), "Lights"));
-	($mol_mem(($.$bog_moldoist.prototype), "ico_left"));
-	($mol_mem(($.$bog_moldoist.prototype), "IconS"));
-	($mol_mem(($.$bog_moldoist.prototype), "SDHead"));
-	($mol_mem(($.$bog_moldoist.prototype), "ico"));
-	($mol_mem(($.$bog_moldoist.prototype), "AddTask"));
-	($mol_mem(($.$bog_moldoist.prototype), "Sidebar"));
-	($mol_mem(($.$bog_moldoist.prototype), "ico_r"));
-	($mol_mem(($.$bog_moldoist.prototype), "IconB"));
-	($mol_mem(($.$bog_moldoist.prototype), "BHead"));
-	($mol_mem(($.$bog_moldoist.prototype), "Body"));
-
 
 ;
 	($.$bog_moldoist_task_priority) = class $bog_moldoist_task_priority extends ($.$mol_select) {
@@ -19796,6 +19460,524 @@ var $;
 })($ || ($ = {}));
 
 ;
+	($.$mol_row) = class $mol_row extends ($.$mol_view) {};
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/row/row.view.css", "[mol_row] {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\talign-items: flex-start;\n\talign-content: flex-start;\n\tjustify-content: flex-start;\n\tpadding: var(--mol_gap_block);\n\tgap: var(--mol_gap_block);\n\tflex: 0 0 auto;\n\tbox-sizing: border-box;\n\tmax-width: 100%;\n}\n\n[mol_row] > * {\n\tmax-width: 100%;\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_tick) = class $mol_icon_tick extends ($.$mol_icon) {
+		path(){
+			return "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_check_box) = class $mol_check_box extends ($.$mol_check) {
+		Icon(){
+			const obj = new this.$.$mol_icon_tick();
+			return obj;
+		}
+	};
+	($mol_mem(($.$mol_check_box.prototype), "Icon"));
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/check/box/box.view.css", "[mol_check_box_icon] {\n\tborder-radius: var(--mol_gap_round);\n\tbox-shadow: inset 0 0 0 1px var(--mol_theme_line);\n\tcolor: var(--mol_theme_shade);\n\theight: 1rem;\n\talign-self: center;\n}\n\n[mol_check]:not([mol_check_checked]) > [mol_check_box_icon] {\n\tfill: transparent;\n}\n\n[mol_check]:not([disabled]) > [mol_check_box_icon] {\n\tbackground: var(--mol_theme_field);\n\tcolor: var(--mol_theme_text);\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+	($.$bog_moldoist_task_row) = class $bog_moldoist_task_row extends ($.$mol_row) {
+		done(next){
+			if(next !== undefined) return next;
+			return false;
+		}
+		Checkbox(){
+			const obj = new this.$.$mol_check_box();
+			(obj.checked) = (next) => ((this.done(next)));
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_moldoist_task_row_Checkbox_hint")));
+			return obj;
+		}
+		task_title(){
+			return "";
+		}
+		Title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.task_title())]);
+			return obj;
+		}
+		descr_title(){
+			return "";
+		}
+		Descr(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.descr_title())]);
+			return obj;
+		}
+		task(){
+			return null;
+		}
+		sub(){
+			return [
+				(this.Checkbox()), 
+				(this.Title()), 
+				(this.Descr())
+			];
+		}
+	};
+	($mol_mem(($.$bog_moldoist_task_row.prototype), "done"));
+	($mol_mem(($.$bog_moldoist_task_row.prototype), "Checkbox"));
+	($mol_mem(($.$bog_moldoist_task_row.prototype), "Title"));
+	($mol_mem(($.$bog_moldoist_task_row.prototype), "Descr"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $bog_moldoist_task_row extends $.$bog_moldoist_task_row {
+            task_title() {
+                return this.task()?.Title(null)?.text() ?? '';
+            }
+        }
+        $$.$bog_moldoist_task_row = $bog_moldoist_task_row;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$bog_moldoist_task_list) = class $bog_moldoist_task_list extends ($.$mol_list) {
+		task_rows(){
+			return [];
+		}
+		Empty_text(){
+			const obj = new this.$.$mol_paragraph();
+			(obj.title) = () => ((this.$.$mol_locale.text("$bog_moldoist_task_list_Empty_text_title")));
+			return obj;
+		}
+		task(id){
+			return null;
+		}
+		tasks(){
+			return [];
+		}
+		rows(){
+			return (this.task_rows());
+		}
+		Empty(){
+			return (this.Empty_text());
+		}
+		Row(id){
+			const obj = new this.$.$bog_moldoist_task_row();
+			(obj.task) = () => ((this.task(id)));
+			return obj;
+		}
+	};
+	($mol_mem(($.$bog_moldoist_task_list.prototype), "Empty_text"));
+	($mol_mem_key(($.$bog_moldoist_task_list.prototype), "Row"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $bog_moldoist_task_list extends $.$bog_moldoist_task_list {
+            task_rows() {
+                return this.tasks().map(task => this.Row(task));
+            }
+            task(task) {
+                return task;
+            }
+        }
+        $$.$bog_moldoist_task_list = $bog_moldoist_task_list;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$mol_page) = class $mol_page extends ($.$mol_view) {
+		tabindex(){
+			return -1;
+		}
+		Logo(){
+			return null;
+		}
+		title_content(){
+			return [(this.Logo()), (this.title())];
+		}
+		Title(){
+			const obj = new this.$.$mol_view();
+			(obj.dom_name) = () => ("h1");
+			(obj.sub) = () => ((this.title_content()));
+			return obj;
+		}
+		tools(){
+			return [];
+		}
+		Tools(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ((this.tools()));
+			return obj;
+		}
+		head(){
+			return [(this.Title()), (this.Tools())];
+		}
+		Head(){
+			const obj = new this.$.$mol_view();
+			(obj.minimal_height) = () => (64);
+			(obj.dom_name) = () => ("header");
+			(obj.sub) = () => ((this.head()));
+			return obj;
+		}
+		body_scroll_top(next){
+			return (this.Body().scroll_top(next));
+		}
+		body(){
+			return [];
+		}
+		Body_content(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ((this.body()));
+			return obj;
+		}
+		body_content(){
+			return [(this.Body_content())];
+		}
+		Body(){
+			const obj = new this.$.$mol_scroll();
+			(obj.sub) = () => ((this.body_content()));
+			return obj;
+		}
+		foot(){
+			return [];
+		}
+		Foot(){
+			const obj = new this.$.$mol_view();
+			(obj.dom_name) = () => ("footer");
+			(obj.sub) = () => ((this.foot()));
+			return obj;
+		}
+		dom_name(){
+			return "article";
+		}
+		attr(){
+			return {...(super.attr()), "tabIndex": (this.tabindex())};
+		}
+		sub(){
+			return [
+				(this.Head()), 
+				(this.Body()), 
+				(this.Foot())
+			];
+		}
+	};
+	($mol_mem(($.$mol_page.prototype), "Title"));
+	($mol_mem(($.$mol_page.prototype), "Tools"));
+	($mol_mem(($.$mol_page.prototype), "Head"));
+	($mol_mem(($.$mol_page.prototype), "Body_content"));
+	($mol_mem(($.$mol_page.prototype), "Body"));
+	($mol_mem(($.$mol_page.prototype), "Foot"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        const { per, rem } = $mol_style_unit;
+        const { hsla, blur } = $mol_style_func;
+        $mol_style_define($mol_page, {
+            display: 'flex',
+            flex: {
+                basis: 'auto',
+                direction: 'column',
+            },
+            alignSelf: 'stretch',
+            maxWidth: per(100),
+            maxHeight: per(100),
+            boxSizing: 'border-box',
+            color: $mol_theme.text,
+            ':focus': {
+                outline: 'none',
+            },
+            Head: {
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'flex-end',
+                flex: 'none',
+                margin: 0,
+                minHeight: rem(4),
+                padding: $mol_gap.block,
+                background: {
+                    color: $mol_theme.card,
+                },
+                border: {
+                    radius: $mol_gap.round,
+                },
+                box: {
+                    shadow: [
+                        [0, `-0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
+                        [0, `0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
+                    ],
+                },
+                '@media': {
+                    'print': {
+                        box: {
+                            shadow: [[0, `1px`, 0, 0, hsla(0, 0, 0, .25)]],
+                        },
+                    },
+                },
+            },
+            Title: {
+                minHeight: rem(2),
+                margin: 0,
+                padding: $mol_gap.text,
+                gap: $mol_gap.text,
+                wordBreak: 'normal',
+                textShadow: '0 0',
+                font: {
+                    size: 'inherit',
+                    weight: 'normal',
+                },
+                flex: {
+                    grow: 1,
+                    shrink: 1,
+                    basis: 'auto',
+                },
+            },
+            Tools: {
+                flex: {
+                    basis: 'auto',
+                    grow: 0,
+                    shrink: 1,
+                },
+                display: 'flex',
+                justifyContent: 'flex-end',
+                alignItems: 'flex-start',
+                flexWrap: 'wrap',
+                '@media': {
+                    'print': {
+                        display: 'none',
+                    },
+                },
+            },
+            Body: {
+                flex: {
+                    grow: 1000,
+                    shrink: 1,
+                    basis: per(100),
+                },
+            },
+            Body_content: {
+                padding: $mol_gap.block,
+                minHeight: 0,
+                minWidth: 0,
+                flex: {
+                    direction: 'column',
+                    shrink: 1,
+                    grow: 1,
+                },
+                justify: {
+                    self: 'stretch',
+                },
+            },
+            Foot: {
+                display: 'flex',
+                justifyContent: 'space-between',
+                flex: 'none',
+                margin: 0,
+                background: {
+                    color: $mol_theme.card,
+                },
+                border: {
+                    radius: $mol_gap.round,
+                },
+                box: {
+                    shadow: [
+                        [0, `-0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
+                        [0, `0.5rem`, `0.5rem`, `-0.5rem`, hsla(0, 0, 0, .25)],
+                    ],
+                },
+                padding: $mol_gap.block,
+                ':empty': {
+                    display: 'none',
+                },
+            },
+        });
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$bog_moldoist) = class $bog_moldoist extends ($.$mol_view) {
+		Theme(){
+			const obj = new this.$.$mol_theme_auto();
+			return obj;
+		}
+		favicon_icon(){
+			const obj = new this.$.$mol_icon_checkbox_marked_circle_auto_outline();
+			return obj;
+		}
+		Favicon(){
+			const obj = new this.$.$bog_favicon();
+			(obj.Icon) = () => ((this.favicon_icon()));
+			return obj;
+		}
+		sidebar_hidden(next){
+			if(next !== undefined) return next;
+			return false;
+		}
+		Sync(){
+			const obj = new this.$.$giper_baza_status();
+			return obj;
+		}
+		Lights(){
+			const obj = new this.$.$mol_lights_toggle();
+			return obj;
+		}
+		ico_left(){
+			const obj = new this.$.$mol_icon_page_layout_sidebar_left();
+			return obj;
+		}
+		IconS(){
+			const obj = new this.$.$mol_check_icon();
+			(obj.Icon) = () => ((this.ico_left()));
+			(obj.checked) = (next) => ((this.sidebar_hidden(next)));
+			return obj;
+		}
+		SDHead(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([
+				(this.Sync()), 
+				(this.Lights()), 
+				(this.IconS())
+			]);
+			return obj;
+		}
+		task_add(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		text(){
+			return (this.$.$mol_locale.text("$bog_moldoist_text"));
+		}
+		ico(){
+			const obj = new this.$.$mol_icon_plus();
+			return obj;
+		}
+		AddTask(){
+			const obj = new this.$.$bog_moldoist_button_icon();
+			(obj.click) = (next) => ((this.task_add(next)));
+			(obj.Text) = () => ((this.text()));
+			(obj.Icon) = () => ((this.ico()));
+			return obj;
+		}
+		tasks(){
+			return [];
+		}
+		List(){
+			const obj = new this.$.$bog_moldoist_task_list();
+			(obj.tasks) = () => ((this.tasks()));
+			return obj;
+		}
+		Sidebar(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([
+				(this.SDHead()), 
+				(this.AddTask()), 
+				(this.List())
+			]);
+			return obj;
+		}
+		ico_r(){
+			const obj = new this.$.$mol_icon_page_layout_sidebar_left();
+			return obj;
+		}
+		IconB(){
+			const obj = new this.$.$mol_check_icon();
+			(obj.Icon) = () => ((this.ico_r()));
+			(obj.checked) = (next) => ((this.sidebar_hidden(next)));
+			return obj;
+		}
+		BHead(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.IconB())]);
+			return obj;
+		}
+		Body(){
+			const obj = new this.$.$mol_page();
+			(obj.head) = () => ([(this.BHead())]);
+			return obj;
+		}
+		title(){
+			return (this.$.$mol_locale.text("$bog_moldoist_title"));
+		}
+		plugins(){
+			return [(this.Theme()), (this.Favicon())];
+		}
+		attr(){
+			return {...(super.attr()), "moldoist_sidebar_hidden": (this.sidebar_hidden())};
+		}
+		sub(){
+			return [(this.Sidebar()), (this.Body())];
+		}
+	};
+	($mol_mem(($.$bog_moldoist.prototype), "Theme"));
+	($mol_mem(($.$bog_moldoist.prototype), "favicon_icon"));
+	($mol_mem(($.$bog_moldoist.prototype), "Favicon"));
+	($mol_mem(($.$bog_moldoist.prototype), "sidebar_hidden"));
+	($mol_mem(($.$bog_moldoist.prototype), "Sync"));
+	($mol_mem(($.$bog_moldoist.prototype), "Lights"));
+	($mol_mem(($.$bog_moldoist.prototype), "ico_left"));
+	($mol_mem(($.$bog_moldoist.prototype), "IconS"));
+	($mol_mem(($.$bog_moldoist.prototype), "SDHead"));
+	($mol_mem(($.$bog_moldoist.prototype), "task_add"));
+	($mol_mem(($.$bog_moldoist.prototype), "ico"));
+	($mol_mem(($.$bog_moldoist.prototype), "AddTask"));
+	($mol_mem(($.$bog_moldoist.prototype), "List"));
+	($mol_mem(($.$bog_moldoist.prototype), "Sidebar"));
+	($mol_mem(($.$bog_moldoist.prototype), "ico_r"));
+	($mol_mem(($.$bog_moldoist.prototype), "IconB"));
+	($mol_mem(($.$bog_moldoist.prototype), "BHead"));
+	($mol_mem(($.$bog_moldoist.prototype), "Body"));
+
+
+;
 "use strict";
 var $;
 (function ($) {
@@ -19830,7 +20012,10 @@ var $;
                 return this.$.$giper_baza_glob.home().land().Data($bog_moldoist_storage);
             }
             tasks() {
-                return this.storage().Tasks(null)?.remote_list();
+                return this.storage().Tasks(null)?.remote_list() ?? [];
+            }
+            task_add() {
+                return this.storage().Tasks('auto')?.make(null);
             }
         }
         $$.$bog_moldoist = $bog_moldoist;

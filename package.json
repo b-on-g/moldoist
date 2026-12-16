@@ -351,14 +351,19 @@
     "$mol_icon_plus",
     "$bog_moldoist_button_icon",
     "$bog_moldoist_button",
-    "$mol_page",
-    "$bog_moldoist_storage",
+    "$bog_moldoist_task_list",
     "$bog_moldoist_task",
     "$bog_moldoist_task_priority",
     "$giper_baza_text",
     "$giper_baza_text_tokens",
     "$mol_schema_lazy",
-    "$mol_schema_enum"
+    "$mol_schema_enum",
+    "$bog_moldoist_task_row",
+    "$mol_row",
+    "$mol_check_box",
+    "$mol_icon_tick",
+    "$mol_page",
+    "$bog_moldoist_storage"
   ],
   "dependencies": {
     "autoinstall": "*",

@@ -1,9 +1,11 @@
 {
 	"$bog_moldoist_button_icon_Text": "Add task",
+	"$bog_moldoist_task_list_Empty_text_title": "No tasks yet",
 	"$bog_moldoist_task_priority_priorityes_P1": "Critical",
 	"$bog_moldoist_task_priority_priorityes_P2": "High",
 	"$bog_moldoist_task_priority_priorityes_P3": "Normal",
 	"$bog_moldoist_task_priority_priorityes_P4": "Low",
+	"$bog_moldoist_task_row_Checkbox_hint": "Just do it",
 	"$bog_moldoist_text": "Add task2",
 	"$bog_moldoist_title": "MolDoist",
 	"$giper_baza_flex_field_Link_new_dictionary_deny": "🔐 Private",

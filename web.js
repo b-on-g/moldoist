@@ -17718,11 +17718,8 @@ var $;
 		Text(){
 			return (this.$.$mol_locale.text("$bog_moldoist_button_icon_Text"));
 		}
-		Title(){
-			return (this.Text());
-		}
 		sub(){
-			return [(this.Icon()), (this.Title())];
+			return [(this.Icon()), (this.Text())];
 		}
 	};
 	($mol_mem(($.$bog_moldoist_button_icon.prototype), "Icon"));
@@ -17739,17 +17736,516 @@ var $;
     var $$;
     (function ($$) {
         $mol_style_define($bog_moldoist_button_icon, {
-            color: '#cd7f30',
+            color: $mol_theme.text,
             $mol_icon: {
                 width: '24px',
                 height: '24px',
                 borderRadius: '50%',
-                color: 'inherit', // colorSidebar
                 marginRight: '10px',
-                backgroundColor: 'currentColor',
-                fill: '#0b1e2a',
+                backgroundColor: 'transparent',
+                color: $mol_theme.text,
+                fill: 'currentColor',
             }
         });
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$bog_moldoist_task_priority) = class $bog_moldoist_task_priority extends ($.$mol_select) {
+		priorityes(){
+			return {
+				"P1": (this.$.$mol_locale.text("$bog_moldoist_task_priority_priorityes_P1")), 
+				"P2": (this.$.$mol_locale.text("$bog_moldoist_task_priority_priorityes_P2")), 
+				"P3": (this.$.$mol_locale.text("$bog_moldoist_task_priority_priorityes_P3")), 
+				"P4": (this.$.$mol_locale.text("$bog_moldoist_task_priority_priorityes_P4"))
+			};
+		}
+		Filter(){
+			return null;
+		}
+		dictionary(){
+			return (this.priorityes());
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $bog_moldoist_task_priority extends $.$bog_moldoist_task_priority {
+        }
+        $$.$bog_moldoist_task_priority = $bog_moldoist_task_priority;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const { unicode_only, line_end, tab, repeat_greedy, optional, forbid_after, force_after, char_only, char_except } = $mol_regexp;
+    $.$giper_baza_text_tokens = $mol_regexp.from({
+        token: {
+            'line-break': line_end,
+            'indents': repeat_greedy(tab, 1),
+            'emoji': [
+                unicode_only('Extended_Pictographic'),
+                optional(unicode_only('Emoji_Modifier')),
+                repeat_greedy([
+                    unicode_only('Emoji_Component'),
+                    unicode_only('Extended_Pictographic'),
+                    optional(unicode_only('Emoji_Modifier')),
+                ]),
+            ],
+            'link': /\b(https?:\/\/[^\s,.;:!?")]+(?:[,.;:!?")][^\s,.;:!?")]+)+)/,
+            'Word': [
+                [char_only(' ', 0xA0)],
+                repeat_greedy(char_only([
+                    unicode_only('General_Category', 'Uppercase_Letter'),
+                    unicode_only('Diacritic'),
+                    unicode_only('General_Category', 'Number'),
+                ]), 1),
+                repeat_greedy(char_only([
+                    unicode_only('General_Category', 'Lowercase_Letter'),
+                    unicode_only('Diacritic'),
+                    unicode_only('General_Category', 'Number'),
+                ])),
+            ],
+            'word': [
+                [char_only(' ', 0xA0)],
+                repeat_greedy(char_only([
+                    unicode_only('General_Category', 'Lowercase_Letter'),
+                    unicode_only('Diacritic'),
+                    unicode_only('General_Category', 'Number'),
+                ]), 1),
+            ],
+            'spaces': [
+                forbid_after(line_end),
+                repeat_greedy(unicode_only('White_Space'), 1),
+                force_after(unicode_only('White_Space')),
+            ],
+            'space': [
+                forbid_after(line_end),
+                unicode_only('White_Space'),
+                forbid_after([
+                    unicode_only('White_Space'),
+                    unicode_only('General_Category', 'Uppercase_Letter'),
+                    unicode_only('General_Category', 'Lowercase_Letter'),
+                    unicode_only('Diacritic'),
+                    unicode_only('General_Category', 'Number'),
+                ]),
+            ],
+            'others': [
+                [char_only(' ', 0xA0)],
+                repeat_greedy(char_except([
+                    unicode_only('General_Category', 'Uppercase_Letter'),
+                    unicode_only('General_Category', 'Lowercase_Letter'),
+                    unicode_only('Diacritic'),
+                    unicode_only('General_Category', 'Number'),
+                    unicode_only('White_Space'),
+                ]), 1),
+            ],
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Mergeable text Pawn */
+    class $giper_baza_text extends $giper_baza_pawn {
+        static tag = $giper_baza_unit_sand_tag[$giper_baza_unit_sand_tag.vals];
+        value(next) {
+            return this.text(next);
+        }
+        /** Text representation. Based on list of rows. */
+        text(next) {
+            if (next !== undefined) {
+                const land = this.land();
+                const prev = this.units();
+                const lines = next.match(/.*\n|.+$/g) ?? [];
+                $mol_reconcile({
+                    prev,
+                    from: 0,
+                    to: prev.length,
+                    next: lines,
+                    equal: (next, prev) => {
+                        //if( typeof prev.data === 'string' ) return false // ???
+                        return land.Pawn($giper_baza_text).Head(prev.self()).str() === next;
+                    },
+                    drop: (prev, lead) => this.land().post(lead?.self() ?? $giper_baza_link.hole, prev.head(), prev.self(), null),
+                    insert: (next, lead) => {
+                        const sand = this.land().post(lead?.self() ?? $giper_baza_link.hole, this.head(), land.self_make(), 'p', 'vals');
+                        land.Pawn($giper_baza_text).Head(sand.self()).str(next);
+                        return sand;
+                    },
+                    replace: (next, prev, lead) => {
+                        land.Pawn($giper_baza_text).Head(prev.self()).str(next);
+                        return prev;
+                    },
+                });
+            }
+            return this.str();
+        }
+        /** Text representation. Based on list of tokens. */
+        str(next) {
+            if (next === undefined) {
+                let str = '';
+                const land = this.land();
+                for (const unit of this.units()) {
+                    if (unit.tag() === 'term')
+                        str += $mol_schema_string.cast(land.sand_decode(unit));
+                    else
+                        str += land.Pawn($giper_baza_text).Head(unit.self()).str();
+                }
+                return str;
+            }
+            else {
+                this.write(next, 0, -1);
+                return this.str();
+            }
+        }
+        write(next, str_from = -1, str_to = str_from) {
+            const land = this.land();
+            const list = this.units();
+            let from = str_from < 0 ? list.length : 0;
+            let word = '';
+            while (from < list.length) {
+                word = $mol_schema_string.cast(land.sand_decode(list[from]));
+                if (str_from <= word.length) {
+                    next = word.slice(0, str_from) + next;
+                    break;
+                }
+                str_from -= word.length;
+                if (str_to > 0)
+                    str_to -= word.length;
+                from++;
+            }
+            let to = str_to < 0 ? list.length : from;
+            while (to < list.length) {
+                word = $mol_schema_string.cast(land.sand_decode(list[to]));
+                to++;
+                if (str_to < word.length) {
+                    next = next + word.slice(str_to);
+                    break;
+                }
+                str_to -= word.length;
+            }
+            if (from && from === list.length) {
+                --from;
+                next = $mol_schema_string.cast(land.sand_decode(list[from])) + next;
+            }
+            const words = next.match($giper_baza_text_tokens) ?? [];
+            this.cast($giper_baza_list).splice(words, from, to);
+            return this;
+        }
+        point_by_offset(offset) {
+            const land = this.land();
+            let off = offset;
+            for (const unit of this.units()) {
+                if (unit.tag() === 'term') {
+                    const len = $mol_schema_string.cast(land.sand_decode(unit)).length;
+                    if (off <= len)
+                        return [unit.self().str, off, 0];
+                    else
+                        off -= len;
+                }
+                else {
+                    const found = land.Pawn($giper_baza_text).Head(unit.self()).point_by_offset(off);
+                    if (found[0])
+                        return found;
+                    off = found[1];
+                }
+            }
+            return ['', off, 0];
+        }
+        offset_by_point([self, offset]) {
+            const land = this.land();
+            for (const unit of this.units()) {
+                if (unit.self().str === self)
+                    return [self, offset];
+                if (unit.tag() === 'term') {
+                    offset += $mol_schema_string.cast(land.sand_decode(unit)).length;
+                }
+                else {
+                    const found = land.Pawn($giper_baza_text).Head(unit.self()).offset_by_point([self, offset, 0]);
+                    if (found[0])
+                        return [self, found[1]];
+                    offset = found[1];
+                }
+            }
+            return ['', offset];
+        }
+        selection(lord, next) {
+            const user = this.$.$giper_baza_glob.Land(lord).Data($giper_baza_flex_user);
+            if (next) {
+                user.caret(next.map(offset => this.point_by_offset(offset)));
+                return next;
+            }
+            else {
+                this.text(); // track text to recalc selection on its change
+                return user.caret()?.map(point => this.offset_by_point(point)[1]) ?? [0, 0];
+            }
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_text.prototype, "text", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_text.prototype, "str", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_text.prototype, "write", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_text.prototype, "point_by_offset", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_text.prototype, "offset_by_point", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_text.prototype, "selection", null);
+    $.$giper_baza_text = $giper_baza_text;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_schema_lazy(Schema) {
+        // return $mol_delegate( $mol_schema_any, Schema )
+        return class $mol_schema_lazy_ extends $mol_schema_any {
+            static Schema = $mol_memo.func(Schema);
+            static guard(value) {
+                return this.Schema().guard(value);
+            }
+            static cast(value) {
+                return this.Schema().cast(value);
+            }
+            static get default() {
+                return this.Schema().default;
+            }
+        };
+    }
+    $.$mol_schema_lazy = $mol_schema_lazy;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_schema_enum = $mol_memo_key.func(function $mol_schema_enum(Options) {
+        return class $mol_schema_enum_ extends $mol_schema_any {
+            static Options = Options;
+            static toString() {
+                if (this !== $mol_schema_enum_)
+                    return super.toString();
+                return '$mol_schema_enum<' + $mol_key(Options) + '>';
+            }
+            static guard(value) {
+                if (Options.some(Option => Object.is(Option, value)))
+                    return value;
+                return $mol_fail(new TypeError('Wrong option', { cause: { value, schema: this } }));
+            }
+            static cast(value) {
+                if (this.check(value))
+                    return value;
+                return Options[0];
+            }
+            static default = Options[0];
+        };
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_moldoist_task extends $giper_baza_dict.with({
+        Title: $giper_baza_text,
+        Descr: $giper_baza_text,
+        Done: $giper_baza_atom_bool,
+        SubTasks: $giper_baza_list_link.to(() => $bog_moldoist_task),
+        // Project: -- отд таблица
+        Date: $giper_baza_atom_time,
+        Priority: $giper_baza_atom.of($mol_schema_lazy(() => $mol_schema_enum(Object.keys($bog_moldoist_task_priority.make({}).priorityes())))),
+        // Comments: --- отд таблица
+    }) {
+    }
+    $.$bog_moldoist_task = $bog_moldoist_task;
+})($ || ($ = {}));
+
+;
+	($.$mol_row) = class $mol_row extends ($.$mol_view) {};
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/row/row.view.css", "[mol_row] {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\talign-items: flex-start;\n\talign-content: flex-start;\n\tjustify-content: flex-start;\n\tpadding: var(--mol_gap_block);\n\tgap: var(--mol_gap_block);\n\tflex: 0 0 auto;\n\tbox-sizing: border-box;\n\tmax-width: 100%;\n}\n\n[mol_row] > * {\n\tmax-width: 100%;\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_tick) = class $mol_icon_tick extends ($.$mol_icon) {
+		path(){
+			return "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_check_box) = class $mol_check_box extends ($.$mol_check) {
+		Icon(){
+			const obj = new this.$.$mol_icon_tick();
+			return obj;
+		}
+	};
+	($mol_mem(($.$mol_check_box.prototype), "Icon"));
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/check/box/box.view.css", "[mol_check_box_icon] {\n\tborder-radius: var(--mol_gap_round);\n\tbox-shadow: inset 0 0 0 1px var(--mol_theme_line);\n\tcolor: var(--mol_theme_shade);\n\theight: 1rem;\n\talign-self: center;\n}\n\n[mol_check]:not([mol_check_checked]) > [mol_check_box_icon] {\n\tfill: transparent;\n}\n\n[mol_check]:not([disabled]) > [mol_check_box_icon] {\n\tbackground: var(--mol_theme_field);\n\tcolor: var(--mol_theme_text);\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+	($.$bog_moldoist_task_row) = class $bog_moldoist_task_row extends ($.$mol_row) {
+		done(next){
+			if(next !== undefined) return next;
+			return false;
+		}
+		Checkbox(){
+			const obj = new this.$.$mol_check_box();
+			(obj.checked) = (next) => ((this.done(next)));
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_moldoist_task_row_Checkbox_hint")));
+			return obj;
+		}
+		task_title(){
+			return "";
+		}
+		Title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.task_title())]);
+			return obj;
+		}
+		descr_title(){
+			return "";
+		}
+		Descr(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.descr_title())]);
+			return obj;
+		}
+		task(){
+			return null;
+		}
+		sub(){
+			return [
+				(this.Checkbox()), 
+				(this.Title()), 
+				(this.Descr())
+			];
+		}
+	};
+	($mol_mem(($.$bog_moldoist_task_row.prototype), "done"));
+	($mol_mem(($.$bog_moldoist_task_row.prototype), "Checkbox"));
+	($mol_mem(($.$bog_moldoist_task_row.prototype), "Title"));
+	($mol_mem(($.$bog_moldoist_task_row.prototype), "Descr"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $bog_moldoist_task_row extends $.$bog_moldoist_task_row {
+            task_title() {
+                return this.task()?.Title(null)?.text() ?? '';
+            }
+        }
+        $$.$bog_moldoist_task_row = $bog_moldoist_task_row;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$bog_moldoist_task_list) = class $bog_moldoist_task_list extends ($.$mol_list) {
+		task_rows(){
+			return [];
+		}
+		Empty_text(){
+			const obj = new this.$.$mol_paragraph();
+			(obj.title) = () => ((this.$.$mol_locale.text("$bog_moldoist_task_list_Empty_text_title")));
+			return obj;
+		}
+		task(id){
+			return null;
+		}
+		tasks(){
+			return [];
+		}
+		rows(){
+			return (this.task_rows());
+		}
+		Empty(){
+			return (this.Empty_text());
+		}
+		Row(id){
+			const obj = new this.$.$bog_moldoist_task_row();
+			(obj.task) = () => ((this.task(id)));
+			return obj;
+		}
+	};
+	($mol_mem(($.$bog_moldoist_task_list.prototype), "Empty_text"));
+	($mol_mem_key(($.$bog_moldoist_task_list.prototype), "Row"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $bog_moldoist_task_list extends $.$bog_moldoist_task_list {
+            task_rows() {
+                return this.tasks().map(task => this.Row(task));
+            }
+            task(task) {
+                return task;
+            }
+        }
+        $$.$bog_moldoist_task_list = $bog_moldoist_task_list;
     })($$ = $.$$ || ($.$$ = {}));
 })($ || ($ = {}));
 
@@ -19084,39 +19580,6 @@ var $;
         $$.$mol_drop = $mol_drop;
     })($$ = $.$$ || ($.$$ = {}));
 })($ || ($ = {}));
-
-;
-	($.$mol_icon_tick) = class $mol_icon_tick extends ($.$mol_icon) {
-		path(){
-			return "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_check_box) = class $mol_check_box extends ($.$mol_check) {
-		Icon(){
-			const obj = new this.$.$mol_icon_tick();
-			return obj;
-		}
-	};
-	($mol_mem(($.$mol_check_box.prototype), "Icon"));
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("mol/check/box/box.view.css", "[mol_check_box_icon] {\n\tborder-radius: var(--mol_gap_round);\n\tbox-shadow: inset 0 0 0 1px var(--mol_theme_line);\n\tcolor: var(--mol_theme_shade);\n\theight: 1rem;\n\talign-self: center;\n}\n\n[mol_check]:not([mol_check_checked]) > [mol_check_box_icon] {\n\tfill: transparent;\n}\n\n[mol_check]:not([disabled]) > [mol_check_box_icon] {\n\tbackground: var(--mol_theme_field);\n\tcolor: var(--mol_theme_text);\n}\n");
-})($ || ($ = {}));
-
-;
-"use strict";
-
 
 ;
 	($.$mol_icon_menu) = class $mol_icon_menu extends ($.$mol_icon) {
@@ -22944,237 +23407,6 @@ var $;
     (function ($$) {
         $mol_style_define($giper_baza_unit_sand_dump, {});
     })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    const { unicode_only, line_end, tab, repeat_greedy, optional, forbid_after, force_after, char_only, char_except } = $mol_regexp;
-    $.$giper_baza_text_tokens = $mol_regexp.from({
-        token: {
-            'line-break': line_end,
-            'indents': repeat_greedy(tab, 1),
-            'emoji': [
-                unicode_only('Extended_Pictographic'),
-                optional(unicode_only('Emoji_Modifier')),
-                repeat_greedy([
-                    unicode_only('Emoji_Component'),
-                    unicode_only('Extended_Pictographic'),
-                    optional(unicode_only('Emoji_Modifier')),
-                ]),
-            ],
-            'link': /\b(https?:\/\/[^\s,.;:!?")]+(?:[,.;:!?")][^\s,.;:!?")]+)+)/,
-            'Word': [
-                [char_only(' ', 0xA0)],
-                repeat_greedy(char_only([
-                    unicode_only('General_Category', 'Uppercase_Letter'),
-                    unicode_only('Diacritic'),
-                    unicode_only('General_Category', 'Number'),
-                ]), 1),
-                repeat_greedy(char_only([
-                    unicode_only('General_Category', 'Lowercase_Letter'),
-                    unicode_only('Diacritic'),
-                    unicode_only('General_Category', 'Number'),
-                ])),
-            ],
-            'word': [
-                [char_only(' ', 0xA0)],
-                repeat_greedy(char_only([
-                    unicode_only('General_Category', 'Lowercase_Letter'),
-                    unicode_only('Diacritic'),
-                    unicode_only('General_Category', 'Number'),
-                ]), 1),
-            ],
-            'spaces': [
-                forbid_after(line_end),
-                repeat_greedy(unicode_only('White_Space'), 1),
-                force_after(unicode_only('White_Space')),
-            ],
-            'space': [
-                forbid_after(line_end),
-                unicode_only('White_Space'),
-                forbid_after([
-                    unicode_only('White_Space'),
-                    unicode_only('General_Category', 'Uppercase_Letter'),
-                    unicode_only('General_Category', 'Lowercase_Letter'),
-                    unicode_only('Diacritic'),
-                    unicode_only('General_Category', 'Number'),
-                ]),
-            ],
-            'others': [
-                [char_only(' ', 0xA0)],
-                repeat_greedy(char_except([
-                    unicode_only('General_Category', 'Uppercase_Letter'),
-                    unicode_only('General_Category', 'Lowercase_Letter'),
-                    unicode_only('Diacritic'),
-                    unicode_only('General_Category', 'Number'),
-                    unicode_only('White_Space'),
-                ]), 1),
-            ],
-        },
-    });
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    /** Mergeable text Pawn */
-    class $giper_baza_text extends $giper_baza_pawn {
-        static tag = $giper_baza_unit_sand_tag[$giper_baza_unit_sand_tag.vals];
-        value(next) {
-            return this.text(next);
-        }
-        /** Text representation. Based on list of rows. */
-        text(next) {
-            if (next !== undefined) {
-                const land = this.land();
-                const prev = this.units();
-                const lines = next.match(/.*\n|.+$/g) ?? [];
-                $mol_reconcile({
-                    prev,
-                    from: 0,
-                    to: prev.length,
-                    next: lines,
-                    equal: (next, prev) => {
-                        //if( typeof prev.data === 'string' ) return false // ???
-                        return land.Pawn($giper_baza_text).Head(prev.self()).str() === next;
-                    },
-                    drop: (prev, lead) => this.land().post(lead?.self() ?? $giper_baza_link.hole, prev.head(), prev.self(), null),
-                    insert: (next, lead) => {
-                        const sand = this.land().post(lead?.self() ?? $giper_baza_link.hole, this.head(), land.self_make(), 'p', 'vals');
-                        land.Pawn($giper_baza_text).Head(sand.self()).str(next);
-                        return sand;
-                    },
-                    replace: (next, prev, lead) => {
-                        land.Pawn($giper_baza_text).Head(prev.self()).str(next);
-                        return prev;
-                    },
-                });
-            }
-            return this.str();
-        }
-        /** Text representation. Based on list of tokens. */
-        str(next) {
-            if (next === undefined) {
-                let str = '';
-                const land = this.land();
-                for (const unit of this.units()) {
-                    if (unit.tag() === 'term')
-                        str += $mol_schema_string.cast(land.sand_decode(unit));
-                    else
-                        str += land.Pawn($giper_baza_text).Head(unit.self()).str();
-                }
-                return str;
-            }
-            else {
-                this.write(next, 0, -1);
-                return this.str();
-            }
-        }
-        write(next, str_from = -1, str_to = str_from) {
-            const land = this.land();
-            const list = this.units();
-            let from = str_from < 0 ? list.length : 0;
-            let word = '';
-            while (from < list.length) {
-                word = $mol_schema_string.cast(land.sand_decode(list[from]));
-                if (str_from <= word.length) {
-                    next = word.slice(0, str_from) + next;
-                    break;
-                }
-                str_from -= word.length;
-                if (str_to > 0)
-                    str_to -= word.length;
-                from++;
-            }
-            let to = str_to < 0 ? list.length : from;
-            while (to < list.length) {
-                word = $mol_schema_string.cast(land.sand_decode(list[to]));
-                to++;
-                if (str_to < word.length) {
-                    next = next + word.slice(str_to);
-                    break;
-                }
-                str_to -= word.length;
-            }
-            if (from && from === list.length) {
-                --from;
-                next = $mol_schema_string.cast(land.sand_decode(list[from])) + next;
-            }
-            const words = next.match($giper_baza_text_tokens) ?? [];
-            this.cast($giper_baza_list).splice(words, from, to);
-            return this;
-        }
-        point_by_offset(offset) {
-            const land = this.land();
-            let off = offset;
-            for (const unit of this.units()) {
-                if (unit.tag() === 'term') {
-                    const len = $mol_schema_string.cast(land.sand_decode(unit)).length;
-                    if (off <= len)
-                        return [unit.self().str, off, 0];
-                    else
-                        off -= len;
-                }
-                else {
-                    const found = land.Pawn($giper_baza_text).Head(unit.self()).point_by_offset(off);
-                    if (found[0])
-                        return found;
-                    off = found[1];
-                }
-            }
-            return ['', off, 0];
-        }
-        offset_by_point([self, offset]) {
-            const land = this.land();
-            for (const unit of this.units()) {
-                if (unit.self().str === self)
-                    return [self, offset];
-                if (unit.tag() === 'term') {
-                    offset += $mol_schema_string.cast(land.sand_decode(unit)).length;
-                }
-                else {
-                    const found = land.Pawn($giper_baza_text).Head(unit.self()).offset_by_point([self, offset, 0]);
-                    if (found[0])
-                        return [self, found[1]];
-                    offset = found[1];
-                }
-            }
-            return ['', offset];
-        }
-        selection(lord, next) {
-            const user = this.$.$giper_baza_glob.Land(lord).Data($giper_baza_flex_user);
-            if (next) {
-                user.caret(next.map(offset => this.point_by_offset(offset)));
-                return next;
-            }
-            else {
-                this.text(); // track text to recalc selection on its change
-                return user.caret()?.map(point => this.offset_by_point(point)[1]) ?? [0, 0];
-            }
-        }
-    }
-    __decorate([
-        $mol_mem
-    ], $giper_baza_text.prototype, "text", null);
-    __decorate([
-        $mol_mem
-    ], $giper_baza_text.prototype, "str", null);
-    __decorate([
-        $mol_action
-    ], $giper_baza_text.prototype, "write", null);
-    __decorate([
-        $mol_action
-    ], $giper_baza_text.prototype, "point_by_offset", null);
-    __decorate([
-        $mol_action
-    ], $giper_baza_text.prototype, "offset_by_point", null);
-    __decorate([
-        $mol_mem_key
-    ], $giper_baza_text.prototype, "selection", null);
-    $.$giper_baza_text = $giper_baza_text;
 })($ || ($ = {}));
 
 ;
@@ -31233,6 +31465,10 @@ var $;
 			]);
 			return obj;
 		}
+		task_add(next){
+			if(next !== undefined) return next;
+			return null;
+		}
 		text(){
 			return (this.$.$mol_locale.text("$bog_moldoist_text"));
 		}
@@ -31242,13 +31478,26 @@ var $;
 		}
 		AddTask(){
 			const obj = new this.$.$bog_moldoist_button_icon();
+			(obj.click) = (next) => ((this.task_add(next)));
 			(obj.Text) = () => ((this.text()));
 			(obj.Icon) = () => ((this.ico()));
 			return obj;
 		}
+		tasks(){
+			return [];
+		}
+		List(){
+			const obj = new this.$.$bog_moldoist_task_list();
+			(obj.tasks) = () => ((this.tasks()));
+			return obj;
+		}
 		Sidebar(){
 			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.SDHead()), (this.AddTask())]);
+			(obj.sub) = () => ([
+				(this.SDHead()), 
+				(this.AddTask()), 
+				(this.List())
+			]);
 			return obj;
 		}
 		ico_r(){
@@ -31293,116 +31542,16 @@ var $;
 	($mol_mem(($.$bog_moldoist.prototype), "ico_left"));
 	($mol_mem(($.$bog_moldoist.prototype), "IconS"));
 	($mol_mem(($.$bog_moldoist.prototype), "SDHead"));
+	($mol_mem(($.$bog_moldoist.prototype), "task_add"));
 	($mol_mem(($.$bog_moldoist.prototype), "ico"));
 	($mol_mem(($.$bog_moldoist.prototype), "AddTask"));
+	($mol_mem(($.$bog_moldoist.prototype), "List"));
 	($mol_mem(($.$bog_moldoist.prototype), "Sidebar"));
 	($mol_mem(($.$bog_moldoist.prototype), "ico_r"));
 	($mol_mem(($.$bog_moldoist.prototype), "IconB"));
 	($mol_mem(($.$bog_moldoist.prototype), "BHead"));
 	($mol_mem(($.$bog_moldoist.prototype), "Body"));
 
-
-;
-	($.$bog_moldoist_task_priority) = class $bog_moldoist_task_priority extends ($.$mol_select) {
-		priorityes(){
-			return {
-				"P1": (this.$.$mol_locale.text("$bog_moldoist_task_priority_priorityes_P1")), 
-				"P2": (this.$.$mol_locale.text("$bog_moldoist_task_priority_priorityes_P2")), 
-				"P3": (this.$.$mol_locale.text("$bog_moldoist_task_priority_priorityes_P3")), 
-				"P4": (this.$.$mol_locale.text("$bog_moldoist_task_priority_priorityes_P4"))
-			};
-		}
-		Filter(){
-			return null;
-		}
-		dictionary(){
-			return (this.priorityes());
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        class $bog_moldoist_task_priority extends $.$bog_moldoist_task_priority {
-        }
-        $$.$bog_moldoist_task_priority = $bog_moldoist_task_priority;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    function $mol_schema_lazy(Schema) {
-        // return $mol_delegate( $mol_schema_any, Schema )
-        return class $mol_schema_lazy_ extends $mol_schema_any {
-            static Schema = $mol_memo.func(Schema);
-            static guard(value) {
-                return this.Schema().guard(value);
-            }
-            static cast(value) {
-                return this.Schema().cast(value);
-            }
-            static get default() {
-                return this.Schema().default;
-            }
-        };
-    }
-    $.$mol_schema_lazy = $mol_schema_lazy;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $.$mol_schema_enum = $mol_memo_key.func(function $mol_schema_enum(Options) {
-        return class $mol_schema_enum_ extends $mol_schema_any {
-            static Options = Options;
-            static toString() {
-                if (this !== $mol_schema_enum_)
-                    return super.toString();
-                return '$mol_schema_enum<' + $mol_key(Options) + '>';
-            }
-            static guard(value) {
-                if (Options.some(Option => Object.is(Option, value)))
-                    return value;
-                return $mol_fail(new TypeError('Wrong option', { cause: { value, schema: this } }));
-            }
-            static cast(value) {
-                if (this.check(value))
-                    return value;
-                return Options[0];
-            }
-            static default = Options[0];
-        };
-    });
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    class $bog_moldoist_task extends $giper_baza_dict.with({
-        Title: $giper_baza_text,
-        Descr: $giper_baza_text,
-        Done: $giper_baza_atom_bool,
-        SubTasks: $giper_baza_list_link.to(() => $bog_moldoist_task),
-        // Project: -- отд таблица
-        Date: $giper_baza_atom_time,
-        Priority: $giper_baza_atom.of($mol_schema_lazy(() => $mol_schema_enum(Object.keys($bog_moldoist_task_priority.make({}).priorityes())))),
-        // Comments: --- отд таблица
-    }) {
-    }
-    $.$bog_moldoist_task = $bog_moldoist_task;
-})($ || ($ = {}));
 
 ;
 "use strict";
@@ -31439,7 +31588,10 @@ var $;
                 return this.$.$giper_baza_glob.home().land().Data($bog_moldoist_storage);
             }
             tasks() {
-                return this.storage().Tasks(null)?.remote_list();
+                return this.storage().Tasks(null)?.remote_list() ?? [];
+            }
+            task_add() {
+                return this.storage().Tasks('auto')?.make(null);
             }
         }
         $$.$bog_moldoist = $bog_moldoist;

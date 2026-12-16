@@ -38809,99 +38809,12 @@ declare namespace $ {
 	export class $bog_moldoist_button_icon extends $mol_button_minor {
 		Icon( ): $mol_icon_plus
 		Text( ): string
-		Title( ): ReturnType< $bog_moldoist_button_icon['Text'] >
 		sub( ): readonly(any)[]
 	}
 	
 }
 
 //# sourceMappingURL=icon.view.tree.d.ts.map
-declare namespace $.$$ {
-}
-
-declare namespace $ {
-
-	type $mol_view__dom_name_mol_page_1 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_view['dom_name'] >
-	>
-	type $mol_view__sub_mol_page_2 = $mol_type_enforce<
-		ReturnType< $mol_page['title_content'] >
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_view__sub_mol_page_3 = $mol_type_enforce<
-		ReturnType< $mol_page['tools'] >
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_view__minimal_height_mol_page_4 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $mol_view['minimal_height'] >
-	>
-	type $mol_view__dom_name_mol_page_5 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_view['dom_name'] >
-	>
-	type $mol_view__sub_mol_page_6 = $mol_type_enforce<
-		ReturnType< $mol_page['head'] >
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type __mol_page_7 = $mol_type_enforce<
-		Parameters< $mol_page['body_scroll_top'] >[0]
-		,
-		Parameters< ReturnType< $mol_page['Body'] >['scroll_top'] >[0]
-	>
-	type $mol_view__sub_mol_page_8 = $mol_type_enforce<
-		ReturnType< $mol_page['body'] >
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_scroll__sub_mol_page_9 = $mol_type_enforce<
-		ReturnType< $mol_page['body_content'] >
-		,
-		ReturnType< $mol_scroll['sub'] >
-	>
-	type $mol_view__dom_name_mol_page_10 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_view['dom_name'] >
-	>
-	type $mol_view__sub_mol_page_11 = $mol_type_enforce<
-		ReturnType< $mol_page['foot'] >
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	export class $mol_page extends $mol_view {
-		tabindex( ): number
-		Logo( ): any
-		title_content( ): readonly(any)[]
-		Title( ): $mol_view
-		tools( ): readonly($mol_view_content)[]
-		Tools( ): $mol_view
-		head( ): readonly(any)[]
-		Head( ): $mol_view
-		body_scroll_top( next?: ReturnType< ReturnType< $mol_page['Body'] >['scroll_top'] > ): ReturnType< ReturnType< $mol_page['Body'] >['scroll_top'] >
-		body( ): readonly($mol_view)[]
-		Body_content( ): $mol_view
-		body_content( ): readonly(any)[]
-		Body( ): $mol_scroll
-		foot( ): readonly($mol_view)[]
-		Foot( ): $mol_view
-		dom_name( ): string
-		attr( ): ({ 
-			'tabIndex': ReturnType< $mol_page['tabindex'] >,
-		})  & ReturnType< $mol_view['attr'] >
-		sub( ): readonly(any)[]
-	}
-	
-}
-
-//# sourceMappingURL=page.view.tree.d.ts.map
 declare namespace $.$$ {
 }
 
@@ -40534,6 +40447,198 @@ declare namespace $ {
 }
 
 declare namespace $ {
+}
+
+declare namespace $ {
+
+	export class $mol_row extends $mol_view {
+	}
+	
+}
+
+//# sourceMappingURL=row.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_tick extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=tick.view.tree.d.ts.map
+declare namespace $ {
+}
+
+declare namespace $ {
+
+	export class $mol_check_box extends $mol_check {
+		Icon( ): $mol_icon_tick
+	}
+	
+}
+
+//# sourceMappingURL=box.view.tree.d.ts.map
+declare namespace $ {
+
+	type $mol_check_box__checked_bog_moldoist_task_row_1 = $mol_type_enforce<
+		ReturnType< $bog_moldoist_task_row['done'] >
+		,
+		ReturnType< $mol_check_box['checked'] >
+	>
+	type $mol_check_box__hint_bog_moldoist_task_row_2 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_check_box['hint'] >
+	>
+	type $mol_view__sub_bog_moldoist_task_row_3 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_view__sub_bog_moldoist_task_row_4 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	export class $bog_moldoist_task_row extends $mol_row {
+		done( next?: boolean ): boolean
+		Checkbox( ): $mol_check_box
+		task_title( ): string
+		Title( ): $mol_view
+		descr_title( ): string
+		Descr( ): $mol_view
+		task( ): any
+		sub( ): readonly(any)[]
+	}
+	
+}
+
+//# sourceMappingURL=row.view.tree.d.ts.map
+declare namespace $.$$ {
+    class $bog_moldoist_task_row extends $.$bog_moldoist_task_row {
+        task_title(): any;
+    }
+}
+
+declare namespace $ {
+
+	type $mol_paragraph__title_bog_moldoist_task_list_1 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_paragraph['title'] >
+	>
+	type $bog_moldoist_task_row__task_bog_moldoist_task_list_2 = $mol_type_enforce<
+		ReturnType< $bog_moldoist_task_list['task'] >
+		,
+		ReturnType< $bog_moldoist_task_row['task'] >
+	>
+	export class $bog_moldoist_task_list extends $mol_list {
+		task_rows( ): readonly($bog_moldoist_task_row)[]
+		Empty_text( ): $mol_paragraph
+		task( id: any): any
+		tasks( ): readonly(any)[]
+		rows( ): ReturnType< $bog_moldoist_task_list['task_rows'] >
+		Empty( ): ReturnType< $bog_moldoist_task_list['Empty_text'] >
+		Row( id: any): $bog_moldoist_task_row
+	}
+	
+}
+
+//# sourceMappingURL=list.view.tree.d.ts.map
+declare namespace $.$$ {
+    class $bog_moldoist_task_list extends $.$bog_moldoist_task_list {
+        task_rows(): $.$bog_moldoist_task_row[];
+        task(task: $bog_moldoist_task): $bog_moldoist_task;
+    }
+}
+
+declare namespace $ {
+
+	type $mol_view__dom_name_mol_page_1 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_view['dom_name'] >
+	>
+	type $mol_view__sub_mol_page_2 = $mol_type_enforce<
+		ReturnType< $mol_page['title_content'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_view__sub_mol_page_3 = $mol_type_enforce<
+		ReturnType< $mol_page['tools'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_view__minimal_height_mol_page_4 = $mol_type_enforce<
+		number
+		,
+		ReturnType< $mol_view['minimal_height'] >
+	>
+	type $mol_view__dom_name_mol_page_5 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_view['dom_name'] >
+	>
+	type $mol_view__sub_mol_page_6 = $mol_type_enforce<
+		ReturnType< $mol_page['head'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type __mol_page_7 = $mol_type_enforce<
+		Parameters< $mol_page['body_scroll_top'] >[0]
+		,
+		Parameters< ReturnType< $mol_page['Body'] >['scroll_top'] >[0]
+	>
+	type $mol_view__sub_mol_page_8 = $mol_type_enforce<
+		ReturnType< $mol_page['body'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_scroll__sub_mol_page_9 = $mol_type_enforce<
+		ReturnType< $mol_page['body_content'] >
+		,
+		ReturnType< $mol_scroll['sub'] >
+	>
+	type $mol_view__dom_name_mol_page_10 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_view['dom_name'] >
+	>
+	type $mol_view__sub_mol_page_11 = $mol_type_enforce<
+		ReturnType< $mol_page['foot'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	export class $mol_page extends $mol_view {
+		tabindex( ): number
+		Logo( ): any
+		title_content( ): readonly(any)[]
+		Title( ): $mol_view
+		tools( ): readonly($mol_view_content)[]
+		Tools( ): $mol_view
+		head( ): readonly(any)[]
+		Head( ): $mol_view
+		body_scroll_top( next?: ReturnType< ReturnType< $mol_page['Body'] >['scroll_top'] > ): ReturnType< ReturnType< $mol_page['Body'] >['scroll_top'] >
+		body( ): readonly($mol_view)[]
+		Body_content( ): $mol_view
+		body_content( ): readonly(any)[]
+		Body( ): $mol_scroll
+		foot( ): readonly($mol_view)[]
+		Foot( ): $mol_view
+		dom_name( ): string
+		attr( ): ({ 
+			'tabIndex': ReturnType< $mol_page['tabindex'] >,
+		})  & ReturnType< $mol_view['attr'] >
+		sub( ): readonly(any)[]
+	}
+	
+}
+
+//# sourceMappingURL=page.view.tree.d.ts.map
+declare namespace $.$$ {
+}
+
+declare namespace $ {
     const $bog_moldoist_storage_base: Omit<typeof $giper_baza_dict, "prototype"> & {
         new (...args: any[]): $mol_type_override<$giper_baza_dict, {
             readonly Tasks: (auto?: any) => {
@@ -41312,37 +41417,47 @@ declare namespace $ {
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_moldoist_button_icon__Text_bog_moldoist_5 = $mol_type_enforce<
+	type $bog_moldoist_button_icon__click_bog_moldoist_5 = $mol_type_enforce<
+		ReturnType< $bog_moldoist['task_add'] >
+		,
+		ReturnType< $bog_moldoist_button_icon['click'] >
+	>
+	type $bog_moldoist_button_icon__Text_bog_moldoist_6 = $mol_type_enforce<
 		ReturnType< $bog_moldoist['text'] >
 		,
 		ReturnType< $bog_moldoist_button_icon['Text'] >
 	>
-	type $bog_moldoist_button_icon__Icon_bog_moldoist_6 = $mol_type_enforce<
+	type $bog_moldoist_button_icon__Icon_bog_moldoist_7 = $mol_type_enforce<
 		ReturnType< $bog_moldoist['ico'] >
 		,
 		ReturnType< $bog_moldoist_button_icon['Icon'] >
 	>
-	type $mol_view__sub_bog_moldoist_7 = $mol_type_enforce<
+	type $bog_moldoist_task_list__tasks_bog_moldoist_8 = $mol_type_enforce<
+		ReturnType< $bog_moldoist['tasks'] >
+		,
+		ReturnType< $bog_moldoist_task_list['tasks'] >
+	>
+	type $mol_view__sub_bog_moldoist_9 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_check_icon__Icon_bog_moldoist_8 = $mol_type_enforce<
+	type $mol_check_icon__Icon_bog_moldoist_10 = $mol_type_enforce<
 		ReturnType< $bog_moldoist['ico_r'] >
 		,
 		ReturnType< $mol_check_icon['Icon'] >
 	>
-	type $mol_check_icon__checked_bog_moldoist_9 = $mol_type_enforce<
+	type $mol_check_icon__checked_bog_moldoist_11 = $mol_type_enforce<
 		ReturnType< $bog_moldoist['sidebar_hidden'] >
 		,
 		ReturnType< $mol_check_icon['checked'] >
 	>
-	type $mol_view__sub_bog_moldoist_10 = $mol_type_enforce<
+	type $mol_view__sub_bog_moldoist_12 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_page__head_bog_moldoist_11 = $mol_type_enforce<
+	type $mol_page__head_bog_moldoist_13 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['head'] >
@@ -41357,9 +41472,12 @@ declare namespace $ {
 		ico_left( ): $mol_icon_page_layout_sidebar_left
 		IconS( ): $mol_check_icon
 		SDHead( ): $mol_view
+		task_add( next?: any ): any
 		text( ): string
 		ico( ): $mol_icon_plus
 		AddTask( ): $bog_moldoist_button_icon
+		tasks( ): readonly(any)[]
+		List( ): $bog_moldoist_task_list
 		Sidebar( ): $mol_view
 		ico_r( ): $mol_icon_page_layout_sidebar_left
 		IconB( ): $mol_check_icon
@@ -41379,7 +41497,8 @@ declare namespace $ {
 declare namespace $.$$ {
     class $bog_moldoist extends $.$bog_moldoist {
         storage(): $bog_moldoist_storage;
-        tasks(): readonly $bog_moldoist_task[] | undefined;
+        tasks(): readonly $bog_moldoist_task[];
+        task_add(): $bog_moldoist_task | undefined;
     }
 }
 
