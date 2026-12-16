@@ -1,3 +1,65 @@
-[mol_theme="$mol_theme_light"] {
-	--mol_theme_back: #ebded4;
+:root,
+[mol_theme] {
+	--mol_theme_back: var(--background);
+	--mol_theme_background: var(--background);
+	--mol_theme_card: var(--surface);
+	--mol_theme_field: var(--surface);
+	--mol_theme_text: var(--text);
+	--mol_theme_control: var(--primary);
+	--mol_theme_current: var(--secondary);
+	--mol_theme_special: var(--secondary);
+	--mol_theme_focus: var(--primary);
+}
+
+/* Light mode */
+:root,
+[mol_theme='$mol_theme_light'],
+[data-theme='light'] {
+	--background: #ffffff;
+	--surface: #f5f5f5;
+	--primary: #2196f3;
+	--secondary: #ff9800;
+	--text: #212121;
+
+	--mol_theme_luma: 1;
+	--mol_theme_image: none;
+	--mol_theme_spirit: #ffffffbf;
+	--mol_theme_hover: #2196f31a;
+	--mol_theme_shade: #666666;
+	--mol_theme_line: #21212126;
+}
+
+/* System dark mode */
+@media (prefers-color-scheme: dark) {
+	:root:not([mol_theme='$mol_theme_light']):not([data-theme='light']) {
+		--background: #121212;
+		--surface: #1e1e1e;
+		--primary: #67b0eb;
+		--secondary: #eda945;
+		--text: #dedede;
+
+		--mol_theme_luma: -1;
+		--mol_theme_image: invert(1) hue-rotate(180deg);
+		--mol_theme_spirit: #000000bf;
+		--mol_theme_hover: #67b0eb1a;
+		--mol_theme_shade: #aaaaaa;
+		--mol_theme_line: #dedede26;
+	}
+}
+
+/* Explicit dark mode */
+[mol_theme='$mol_theme_dark'],
+[data-theme='dark'] {
+	--background: #121212;
+	--surface: #1e1e1e;
+	--primary: #67b0eb;
+	--secondary: #eda945;
+	--text: #dedede;
+
+	--mol_theme_luma: -1;
+	--mol_theme_image: invert(1) hue-rotate(180deg);
+	--mol_theme_spirit: #000000bf;
+	--mol_theme_hover: #67b0eb1a;
+	--mol_theme_shade: #aaaaaa;
+	--mol_theme_line: #dedede26;
 }

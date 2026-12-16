@@ -1,0 +1,6 @@
+$bog_moldoist_task_list $mol_list
+	rows <= task_rows /$bog_moldoist_task_row
+	Empty <= Empty_text $mol_paragraph
+		title @ \No tasks yet
+	Row* $bog_moldoist_task_row
+		task <= task* null
